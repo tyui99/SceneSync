@@ -20,6 +20,12 @@ The video combines an AI-generated film set with footage of a real desk exercise
 
 An assistant has changed the slate but forgotten the photo. A prop assistant has already sent one and is waiting for approval. The first needs a reminder. The second needs to know they can stop taking pictures. SceneSync tracks acknowledgement, photo delivery and sign-off separately.
 
+## How a crew gets better from one shoot to the next
+
+“Step back so I can see the chair, too. Can she still reach the cup?” The cup is on the correct side of the book, but someone moved the table. A script supervisor catches what a close-up missed.
+
+A wider photo helps the next shift restore the distance between the chair and the table. On another production, a new assistant watches an actor reach for a bag in the back seat of a car. The same lesson now fits on a checklist. **For a seated reach, try the action from the actor’s position.**
+
 At a reshoot, a new crew member may find ten photos of the same doorway. Which tape mark did the director approve, and why did the camera wait half a beat? Today the records last for one session. Next, I want a script supervisor to be able to export a selected photo with a take number and a note like “Start on the white mark after the keys stop rattling.”
 
 The web console also has a phone workflow. Try the simulated [venue entrance](https://tyui99.github.io/SceneSync/#event) or [retail display](https://tyui99.github.io/SceneSync/#retail) to see why a wider photo can answer a question a close-up leaves open.
