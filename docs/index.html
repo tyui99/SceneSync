@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="导演在监视器前，怎么核对道具师手边的变化？拖动两张照片，试一次片场同频的道具复位。">
-<title>片场同频 · 红杯复位排练</title>
+<meta name="description" content="从片场复位到会场布置和门店陈列，轮流扮演负责人和现场人员，体验指点、查漏、回图和确认。">
+<title>片场同频 · 现场协作排练</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#081012;color:#fff7e9;font:16px/1.6 system-ui,sans-serif;--mint:#88eed1;--dim:#b2c2c1}
@@ -13,7 +13,13 @@ nav{padding:24px 0;border-bottom:1px solid #2c393b}
 a{color:var(--mint);text-underline-offset:5px}
 nav a,footer a{text-decoration:none}
 nav b{margin-right:auto;letter-spacing:.05em}
-header{margin:5vh 0 3vh}
+header{margin:3vh 0 2vh}
+.cases{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cases a{border-radius:6px;padding:6px 10px;color:var(--dim);font-size:15px;text-decoration:none}
+.cases a[aria-current]{background:#183833;color:var(--mint)}
+.cases small{margin-left:auto}
+#pin{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--mint);box-shadow:0 0 0 3px #06161888;border-radius:7px}
+@media(max-width:550px){.cases small{display:none}.cases a{padding:4px 7px}}
 small,footer{color:var(--dim);font-size:14px}
 h1{font-size:clamp(28px,4vw,52px);line-height:1.25;margin:10px 0;letter-spacing:-.04em}
 section{display:grid;grid-template-columns:2.25fr 1fr;gap:4vw;align-items:center}
@@ -38,14 +44,15 @@ footer{margin:4vh 0 20px;border-top:1px solid #2c393b;padding-top:18px}
 </style>
 <main>
 <nav><b>片场同频 <span> / SceneSync</span></b><a href="blocking.html">走位排练</a><a href="https://github.com/tyui99/SceneSync">GitHub ↗</a></nav>
-<header><small>03 场　/　书房内景　·　AI 布景模拟</small>
-<h1>“我没等你。”</h1>
-上一条，她用左手端起红杯，喝了一口才说这句话。现在换机位拍近景，杯子却挪到了右边。</header>
+<header>
+<div class="cases"><a href="#film">片场复位</a><a href="#event">活动布场</a><a href="#retail">门店陈列</a><small>AI 布景 · 操作模拟</small></div>
+<h1></h1><div id="intro"></div></header>
 <section>
 <figure>
 <div class="frame" style="--pos:100%">
 <img src="film.jpg" alt="调整前，红杯在本子右侧的台灯旁">
 <div id="after" hidden><img src="film.jpg" alt="回图中，红杯移到了本子左侧"></div>
+<div id="pin" aria-hidden="true"></div>
 <div id="divider" hidden><span>↔</span></div>
 <input type="range" min="0" max="100" value="50" aria-label="拖动对比调整前与回图，右移显示更多调整前画面" hidden>
 </div>
@@ -56,20 +63,68 @@ footer{margin:4vh 0 20px;border-top:1px solid #2c393b;padding-top:18px}
 <button id="next"></button>
 </aside>
 </section>
-<footer><span>交互示意 · 只在本页切换状态，未连接眼镜或云端。</span><a href="https://www.bilibili.com/video/BV12NCyzfEof/">B 站 · 真机与 AI 原声 ↗</a><a href="https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14">小红书 · 开源手记 ↗</a></footer>
+<footer><span>AI 布景模拟 · 未连接设备或云端</span><a href="https://www.bilibili.com/video/BV12NCyzfEof/">B站｜眼镜回图与 AI 问答 ↗</a><a href="https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14">小红书｜导演台开源图文 ↗</a></footer>
 <noscript>请启用 JavaScript 进行排练，或使用上方链接观看实录。</noscript>
 </main>
 <script>
 const $ = selector => document.querySelector(selector)
 const slider = $('input')
-const steps = [
-  ['导演台','派发复位任务','“道具，红杯放到本子左边，摆好拍一张给我。”','发送到眼镜'],
-  ['眼镜端','道具师收到指令','真机上，声网对话式 AI 可以把这句话念出来。签收让导演知道有人接手了。','签收任务'],
-  ['眼镜端','摆好再拍','把红杯移到本子左侧，手退出画面后拍照。照片会跟着这条任务回到导演台。','模拟拍照回传'],
-  ['导演台','图到了，位置对吗？','向右拖到尽头，看杯子原来在哪。助手能查到照片已收到，是否通过由你决定。','确认复位'],
-  ['导演台','道具已核对','红杯回到左手边了。回到监视器前，看看她端杯、喝水、开口的节奏能不能接上上一条。','再排一次']
-]
-let index = 0
+const scenes = {
+  film: {
+    title:'导演说“往右一点”，谁的右边？',
+    intro:'换机位拍特写。道具师站在桌子对面，监视器里的右边恰好是他的左边。用本子做参照，开拍前把杯子摆回去。',
+    roles:['导演','道具师','眼镜'], pin:[77,64,12,23],
+    images:['红杯在本子右侧，靠近台灯','红杯移到本子左侧'],
+    cue:'“看框里这只红杯。照上一条，放回摊开的本子左边。摆好拍一张。”',
+    check:'回图里要同时看见红杯和本子，手退出画面再拍。',
+    result:'红杯回到了本子左边。导演再看正式机位，决定能不能开拍。'
+  },
+  event: {
+    title:'从台上看，入口那块牌子挡路吗？',
+    intro:'还有十分钟开门。统筹在台侧盯彩排，场务站在东入口。请他从来宾走进来的角度拍一张。',
+    roles:['统筹','场务','手机'], pin:[50,61,14,58],
+    images:['蓝色指引牌立在门口中央','蓝色指引牌靠右墙，箭头朝右'],
+    cue:'“东入口的蓝牌移到右侧墙边，箭头朝右。退到门外，连门框一起拍。”',
+    check:'从来宾的方向拍。只拍牌子，看不出通道有没有让开。',
+    result:'牌子靠右，箭头朝右，门口空出来了。统筹可以留在台侧继续彩排。'
+  },
+  retail: {
+    title:'货补了，顾客那一面还空着吗？',
+    intro:'开店前，督导看到饮品架中间断了一排。店员刚从仓库搬来一箱货，先说清要补的是哪一格。',
+    roles:['督导','店员','手机'], pin:[66,52,26,32],
+    images:['中层橙汁靠右有空位','中层橙汁补齐，瓶标朝外'],
+    cue:'“蓝瓶下面一排，靠右的橙汁补齐，瓶标朝外。拍整排给我看。”',
+    check:'把上一层蓝瓶也拍进去，方便督导确认是同一排。',
+    result:'中层的空位补齐了，瓶标朝外。下一班能看见这次核对的是哪一排。'
+  }
+}
+let steps, index
+function chooseScene() {
+  const key = ['event','retail'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'film'
+  const scene = scenes[key]
+  const [lead,worker,device] = scene.roles
+  document.querySelectorAll('.cases a').forEach(a => {
+    if (a.hash === '#' + key) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
+  $('h1').textContent = scene.title
+  $('#intro').textContent = scene.intro
+  document.querySelectorAll('.frame img').forEach((img,i) => {
+    img.src = key + '.jpg'
+    img.alt = scene.images[i]
+  })
+  const [x,y,w,h] = scene.pin
+  Object.assign($('#pin').style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
+  steps = [
+    [lead,'先指清楚位置',scene.cue,'发送到' + device],
+    [worker,'收到，正在处理',device === '眼镜' ? '声网 AI 可以在眼镜里读出要求。签收后，导演就知道你接手了。' : '在手机现场端签收这条任务，' + lead + '就知道你接手了。','签收任务'],
+    [worker,'核验提醒 · 还缺一张图',scene.check,'模拟拍照回传'],
+    [lead,'照片到了，能通过吗？','拖动分界线，对照调整前后。确认之前，' + worker + '看到的仍是待核对。','确认调整结果'],
+    [lead,'已确认',scene.result,'再排一次']
+  ]
+  index = 0
+  render()
+}
 function reveal(value) {
   slider.value = value
   $('.frame').style.setProperty('--pos', value + '%')
@@ -85,11 +140,13 @@ function render() {
   $('#hint').textContent = index < 3 ? '等待现场回图' : '拖动画面或点两侧按钮'
   reveal(index === 3 ? 10 : index === 4 ? 0 : 100)
   $('#divider').hidden = index < 3
+  $('#pin').hidden = index >= 3
 }
 slider.oninput = () => reveal(slider.value)
 $('#before').onclick = () => reveal(100)
 $('#latest').onclick = () => reveal(0)
 $('#next').onclick = () => { index = (index+1) % steps.length; render() }
-render()
+window.addEventListener('hashchange',chooseScene)
+chooseScene()
 </script>
 </html>

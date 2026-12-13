@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [在线排练](https://tyui99.github.io/SceneSync/) · [故障处理](#故障处理)
 
-只想核对一遍道具位置？直接打开在线排练，或下载仓库后双击 `docs/index.html`，保留同目录的 `film.jpg`。下面的命令都从仓库根目录运行。
+只想核对一遍道具位置？直接打开在线排练，或下载仓库后双击 `docs/index.html`，保留同目录的 `film.jpg`、`event.jpg` 和 `retail.jpg`。下面的命令都从仓库根目录运行。
 
 ```sh
 git clone https://github.com/tyui99/SceneSync.git

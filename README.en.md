@@ -2,25 +2,27 @@
 
 [中文](README.md) · [Try a prop reset](https://tyui99.github.io/SceneSync/) · [Watch the demo with sound](https://www.bilibili.com/video/BV12NCyzfEof/)
 
-“I wasn’t waiting for you.”
+**See what the crew sees, point to the change and check it before the set comes down.**
 
-A key turns in the lock. She lifts a red cup with her left hand and takes a sip before she speaks. That half-second gives her away.
+The editor cuts from a wide shot to a pickup. The actor reaches with her left hand. In the close-up, a right hand enters from the opposite side. Yesterday the fix was a quick prop reset. Today it might mean getting the actor, location and lighting crew back.
 
-Now the crew moves in for a close-up. Someone shifted the table to make room for the camera. She reaches out on the same beat and finds empty space.
-
-SceneSync pairs a director’s web console with Rokid glasses. The director sends a cue and goes back to working with the actor. The prop assistant hears the cue, shares a live view while resetting the cup, then sends a photo from the glasses. The director can compare the two photos and sign off when ready.
+SceneSync connects a director’s browser to Rokid glasses. The director points to a position in the live view. Shengwang’s voice assistant relays the cue. The wearer acknowledges it, makes the change and sends a photo. If the director was talking to an actor, the photo is still attached to the original request.
 
 [![A director sends a cue, the wearer moves a prop and the director reviews the result](docs/demo.gif)](https://www.bilibili.com/video/BV12NCyzfEof/)
 
 The video combines an AI-generated film set with footage of a real desk exercise. In that single run, 36 seconds elapsed from dispatch to confirmation with one Mac and one pair of glasses. Multi-crew operation and time savings on a working set remain unverified.
 
-[Watch the hands-free reset on Xiaohongshu](https://www.xiaohongshu.com/explore/6b1e65a9000000000f029b97) · [Project photo essay](https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14) · [Blocking study on Bilibili](https://www.bilibili.com/video/BV1e8CyzkEQe/)
+**Bilibili** · [Glasses and voice Q&A, 43s](https://www.bilibili.com/video/BV12NCyzfEof/) · [Camera timing and blocking](https://www.bilibili.com/video/BV1e8CyzkEQe/)
 
-## What happens at the reshoot?
+**Xiaohongshu** · [Returning a photo with both hands busy, 21s](https://www.xiaohongshu.com/explore/6b1e65a9000000000f029b97) · [Open-source project in pictures](https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14)
 
-Three weeks later, a new crew member finds a dozen nearly identical photos of that desk. Which one did the director approve?
+## Which part of “ready” are we waiting for?
 
-Today, photos stay in the current session. Next, I want the script supervisor to be able to export a selected photo with the scene, shot, take and a short note. “Left hand. Sip before the line.” That tells the next person why the cup belongs there.
+An assistant has changed the slate but forgotten the photo. A prop assistant has already sent one and is waiting for approval. The first needs a reminder. The second needs to know they can stop taking pictures. SceneSync tracks acknowledgement, photo delivery and sign-off separately.
+
+At a reshoot, a new crew member may find ten photos of the same doorway. Which tape mark did the director approve, and why did the camera wait half a beat? Today the records last for one session. Next, I want a script supervisor to be able to export a selected photo with a take number and a note like “Start on the white mark after the keys stop rattling.”
+
+The web console also has a phone workflow. Try the simulated [venue entrance](https://tyui99.github.io/SceneSync/#event) or [retail display](https://tyui99.github.io/SceneSync/#retail) to see why a wider photo can answer a question a close-up leaves open.
 
 ## Try it without glasses
 
