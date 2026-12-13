@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0c1119" />
+    <title>SceneSync 片场同频 · 现场协作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" data-icon="brand"></span>SceneSync <small>片场同频</small>
+      </div>
+      <nav class="scenario-tabs" aria-label="协作场景">
+        <button data-scenario="film"><span data-icon="slate"></span>影视片场</button>
+        <button data-scenario="retail"><span data-icon="shop"></span>门店陈列</button>
+        <button data-scenario="event"><span data-icon="flag"></span>活动布场</button>
+      </nav>
+
+      <div class="top-actions">
+        <nav class="segmented" aria-label="数据来源" hidden>
+          <button id="demo-mode" aria-pressed="true">演示</button>
+          <button id="real-mode" aria-pressed="false">实况</button>
+        </nav>
+
+        <button class="bare" id="demo-reset"><span data-icon="refresh"></span>重置</button>
+        <button class="button" id="tour">
+          <span data-icon="play"></span><span id="tour-label">自动演示</span>
+        </button>
+        <label id="picker" hidden
+          ><span class="sr-only">当前会话</span
+          ><select id="sessions" disabled></select
+        ></label>
+
+        <button class="bare" id="principle" aria-label="协作原理">
+          <span data-icon="route" aria-hidden="true"></span><span>协作原理</span>
+        </button>
+        <button
+          class="icon-button"
+          id="more-open"
+          popovertarget="desk-menu"
+          aria-label="更多操作"
+          title="更多操作"
+        >
+          <span data-icon="more" aria-hidden="true"></span>
+        </button>
+        <div popover="auto" id="desk-menu">
+          <button class="bare" data-diagnostics>
+            <span data-icon="terminal" aria-hidden="true"></span>连接详情
+          </button>
+          <button class="bare" id="pair-open" hidden>
+            <span data-icon="phone" aria-hidden="true"></span>备用手机配对
+          </button>
+          <button class="bare" id="report">
+            <span data-icon="download" aria-hidden="true"></span>导出记录
+          </button>
+          <button class="button" id="connection-button">
+            <span data-icon="link"></span><span id="connection-label">连接设备</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="workspace">
+      <div class="dashboard">
+        <section class="panel viewport-panel" aria-labelledby="session-title">
+          <header class="panel-header station-header">
+            <div class="title-row">
+              <span data-icon="video" aria-hidden="true"></span>
+              <h1 id="session-title">导演监看</h1>
+              <span class="status" id="connection-state" data-tone="neutral" role="status"
+                ><i></i><span>等待连接</span></span
+              >
+            </div>
+            <div class="segmented views" aria-label="监看来源">
+              <button id="rtc-view" aria-pressed="true">实时视频</button>
+              <button id="frame-view" aria-pressed="false">
+                现场照片<span id="photo-n"></span>
+              </button>
+              <button id="compare-view" aria-pressed="false">前后对比</button>
+            </div>
+          </header>
+          <div class="viewport">
+            <div id="keyframe-stage" class="viewport-stage">
+              <img id="frame-image" alt="选中的现场关键帧" />
+              <div id="frame-empty" class="viewport-empty">
+                <span data-icon="image"></span><strong>等待照片</strong
+                ><span>开启画面共享后即可请求拍照。</span>
+              </div>
+              <div id="frame-overlay" class="frame-overlay" hidden>
+                <div class="frame-tags">
+                  <span class="view-label"><i></i><span id="frame-label"></span></span
+                  ><span id="frame-slate"></span>
+                </div>
+                <div id="frame-pin" hidden><span id="pin-text"></span></div>
+                <div class="frame-caption">
+                  <span id="frame-trigger"></span><time id="frame-time"></time>
+                </div>
+              </div>
+              <div id="hud-preview" hidden>
+                <div><span id="hud-label"></span><span id="hud-badge"></span></div>
+                <strong id="hud-command"></strong>
+              </div>
+              <div id="comparison" hidden>
+                <img id="prior-image" alt="上一张现场关键帧" />
+                <div class="compare-line"><span>‹ ›</span></div>
+                <span class="before">上一帧</span><span class="after">当前帧</span>
+                <input
+                  id="wipe"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="拖动分界线比较两次回传"
+                />
+              </div>
+              <button
+                id="mark-surface"
+                hidden
+                aria-label="点选画面位置，或使用方向键移动，按回车完成"
+              ></button>
+            </div>
+            <div id="rtc-stage" class="viewport-stage" hidden>
+              <div id="rtc-mount" class="rtc-mount" aria-label="RTC 视频"></div>
+              <video
+                id="camera-relay"
+                muted
+                playsinline
+                autoplay
+                disablepictureinpicture
+                aria-label="眼镜实时视频"
+              ></video>
+              <div id="rtc-empty" class="viewport-empty">
+                <div class="visor-art" aria-hidden="true">
+                  <img src="./scenes/visor.svg" alt="" /><span id="monitor-device"></span>
+                </div>
+                <ol id="join-steps" aria-label="现场接入进度">
+                  <li><i>1</i>工作台</li>
+                  <li><i>2</i><span id="join-device">眼镜</span></li>
+                  <li><i>3</i>对讲</li>
+                  <li><i>4</i>画面</li>
+                </ol>
+                <strong id="rtc-message">连接现场设备</strong><span id="rtc-detail"></span
+                ><button id="rtc-join" class="button primary-button" hidden>加入通话</button>
+                <button id="setup-next" class="button primary-button" hidden></button>
+              </div>
+              <div class="rtc-actions">
+                <span class="view-label rtc-status" id="rtc-media-status" hidden></span>
+                <span id="video-telemetry" hidden></span>
+              </div>
+              <button id="live-target" hidden aria-label="选取实况画面方位，按方向键移动，回车确定">
+                <span id="live-pin" hidden></span>
+              </button>
+              <div id="live-caption" hidden></div>
+              <button
+                id="expand-monitor"
+                class="icon-button"
+                title="全屏监看"
+                aria-label="全屏监看"
+                hidden
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <footer class="viewport-footer">
+            <div class="tools" id="live-tools" hidden>
+              <button class="bare" id="point-live" aria-pressed="false">
+                <span data-icon="pin"></span><span>指点现场</span>
+              </button>
+              <button class="bare" id="bridge-rtc" hidden>转推到声网</button>
+              <button class="bare" id="live-caption-toggle" aria-pressed="false" hidden>
+                字幕
+              </button>
+            </div>
+            <div class="frame-navigation">
+              <button class="icon-button" id="frame-prev" aria-label="上一帧">
+                <span data-icon="left"></span></button
+              ><span id="frame-count">0 / 0</span
+              ><button class="icon-button" id="frame-next" aria-label="下一帧">
+                <span data-icon="right"></span>
+              </button>
+            </div>
+            <div class="tools photo-tools">
+              <button class="bare" id="mark" aria-pressed="false">
+                <span data-icon="pin"></span><span id="mark-label">标记位置</span>
+              </button>
+              <button class="button" id="capture"><span data-icon="camera"></span>请求拍照</button>
+              <div class="privacy">
+                <span id="visual-label">共享画面</span
+                ><button
+                  id="visual-sharing"
+                  class="switch"
+                  role="switch"
+                  aria-checked="true"
+                  aria-labelledby="visual-label"
+                >
+                  <span></span>
+                </button>
+              </div>
+            </div>
+          </footer>
+
+          <div class="observation" id="observation">
+            <span data-icon="spark"></span><strong>画面观察</strong
+            ><span id="observation-text"></span>
+          </div>
+        </section>
+
+        <aside class="inspector panel" aria-label="协作工具">
+          <nav class="desk-tabs" aria-label="工具选择">
+            <button type="button" data-desk="work" aria-controls="desk-work" aria-pressed="true">
+              <span data-icon="send" aria-hidden="true"></span>当前任务</button
+            ><button type="button" data-desk="list" aria-controls="desk-list" aria-pressed="false">
+              <span data-icon="task" aria-hidden="true"></span>全部<i
+                id="pending-dot"
+                hidden
+              ></i></button
+            ><button type="button" data-desk="log" aria-controls="desk-log" aria-pressed="false">
+              <span data-icon="text" aria-hidden="true"></span>记录</button
+            ><button
+              type="button"
+              data-desk="phase"
+              aria-controls="desk-phase"
+              aria-pressed="false"
+            >
+              <span data-icon="slate" aria-hidden="true"></span>进度</button
+            ><button
+              type="button"
+              data-desk="voice"
+              aria-controls="desk-voice"
+              aria-pressed="false"
+            >
+              <span data-icon="signal" aria-hidden="true"></span>通话
+            </button>
+          </nav>
+          <div id="desk-work" class="desk-page">
+            <section class="action-panel" aria-label="当前任务">
+              <div class="quick-body">
+                <div class="action-caption">
+                  <span class="step-kicker" id="step-speaker"></span><span id="step-count"></span>
+                </div>
+                <ol class="steps" id="steps"></ol>
+                <div id="action-content">
+                  <h3 id="quick-title-text"></h3>
+                  <p id="quick-status" aria-live="polite"></p>
+                  <ol id="task-receipt" aria-label="本项任务回执时间" hidden></ol>
+                  <div class="quick-actions">
+                    <button class="button primary-button" id="quick-next">
+                      <span id="next-label"></span><span data-icon="arrow"></span>
+                    </button>
+                    <button class="button" id="quick-edit">
+                      <span data-icon="pen"></span>编辑
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <form id="compose" hidden>
+              <div class="task-head">
+                <h2 id="task-heading">给道具师发任务</h2>
+                <div class="draft-meta">
+                  <button type="button" class="bare" id="undo-draft" hidden>撤销替换</button
+                  ><button
+                    type="button"
+                    class="bare"
+                    id="dictate-task"
+                    title="使用浏览器听写，语音可能交给浏览器语音服务处理"
+                  >
+                    说任务</button
+                  ><span class="hint" id="draft-state"></span>
+                </div>
+              </div>
+              <div id="templates" aria-label="常用任务，点选后可编辑"></div>
+              <div class="draft-box">
+                <label class="sr-only" for="draft">任务内容</label>
+                <textarea
+                  id="draft"
+                  maxlength="200"
+                  rows="2"
+                  placeholder="直接写任务，或点上方示例填入…"
+                  required
+                ></textarea>
+                <div class="draft-tools">
+                  <label class="checkbox" id="voice-choice"
+                    ><input type="checkbox" id="draft-voice" />AI 代传</label
+                  >
+                  <button type="submit" class="button primary-button" id="send-draft">
+                    <span data-icon="send" aria-hidden="true"></span><span>发送给现场</span>
+                  </button>
+                </div>
+              </div>
+              <p class="hint" id="draft-hint"></p>
+            </form>
+          </div>
+          <section id="desk-list" class="task-panel desk-page" hidden aria-labelledby="tasks-title">
+            <header class="panel-header">
+              <h2 id="tasks-title">
+                <span data-icon="task"></span>任务清单 <span class="count" id="task-count"></span>
+              </h2>
+              <button class="bare" id="new-task"><span data-icon="plus"></span>新建任务</button>
+            </header>
+            <div id="tasks" class="task-list"></div>
+          </section>
+
+          <section
+            id="desk-log"
+            class="activity-panel desk-page"
+            hidden
+            aria-labelledby="activity-title"
+          >
+            <header class="panel-header">
+              <h2 id="activity-title"><span data-icon="text"></span>记录</h2>
+              <div class="segmented" aria-label="动态类别">
+                <button data-feed="transcript">对话</button>
+                <button data-feed="insights">AI 分析</button>
+                <button data-feed="commands">回执</button>
+              </div>
+            </header>
+            <form id="command-form" class="command-form">
+              <div class="command-input">
+                <label class="sr-only" for="command-text">现场指令</label
+                ><input
+                  id="command-text"
+                  maxlength="500"
+                  placeholder="发一句提醒，不用签收…"
+                  required
+                /><button
+                  type="button"
+                  class="bare"
+                  id="dictate-note"
+                  title="使用浏览器听写，语音可能交给浏览器语音服务处理"
+                >
+                  说提醒</button
+                ><button type="submit" class="button"><span data-icon="send"></span>发送</button>
+              </div>
+              <label class="checkbox" id="command-speak-option"
+                ><input type="checkbox" id="command-speak" /> 请现场助手代传</label
+              >
+            </form>
+            <div class="feed" id="activity" aria-live="polite" aria-relevant="additions text"></div>
+          </section>
+
+          <section
+            id="desk-phase"
+            class="production-panel desk-page"
+            hidden
+            aria-labelledby="production-title"
+          >
+            <header class="panel-header">
+              <h2 id="production-title">
+                <span data-icon="slate"></span><span id="phase-label">拍摄进度</span>
+              </h2>
+              <span id="production-phase" class="tag"></span>
+            </header>
+            <div class="control-body">
+              <p class="hint" id="session-meta"></p>
+              <div class="shot-row">
+                <label class="shot-field"
+                  ><span>场</span><input id="shot-scene" maxlength="80" placeholder="S03"
+                /></label>
+                <label class="shot-field"
+                  ><span>镜</span><input id="shot-shot" maxlength="80" placeholder="A"
+                /></label>
+                <label class="shot-field"
+                  ><span>条</span
+                  ><input id="shot-take" type="number" min="1" max="9999" step="1" value="1"
+                /></label>
+              </div>
+              <div class="phase-grid" aria-label="工作阶段">
+                <button data-phase="preparation">准备</button
+                ><button data-phase="adjustment">调整</button
+                ><button data-phase="ready">核验</button><button data-phase="rolling">开拍</button
+                ><button data-phase="review">复盘</button>
+              </div>
+              <div class="phase-row">
+                <button class="button" id="ready-check">核对清单</button
+                ><span id="ready-result" class="hint"></span>
+              </div>
+            </div>
+          </section>
+
+          <div id="desk-voice" class="desk-page" hidden></div>
+        </aside>
+        <section class="panel voice-panel" id="voice-panel">
+          <div class="voice-heading">
+            <h2>
+              <span data-icon="signal" aria-hidden="true"></span>声网 RTC
+              <span class="minor">实时对讲</span>
+            </h2>
+            <div id="network-stats" class="network-stats" hidden>
+              <span id="quality"></span><span id="rtt"></span><span id="members"></span>
+            </div>
+          </div>
+          <div class="voice-row">
+            <div class="topology">
+              <div><span data-icon="monitor"></span><span id="owner"></span></div>
+              <div class="rail" id="local-level"></div>
+              <div class="rtc-core"><span data-icon="signal"></span>RTC</div>
+              <div class="rail" id="remote-level"></div>
+              <div><span data-icon="glasses" id="device-icon"></span><span id="device"></span></div>
+            </div>
+
+            <button class="button" id="rtc-open">加入通话</button>
+            <div id="rtc-toolbar" class="tools">
+              <button class="button" id="rtc-play" hidden>播放音频</button>
+              <button class="button" id="rtc-mic" aria-pressed="false" hidden>开启麦克风</button>
+              <button class="button" id="rtc-leave" hidden>退出频道</button>
+            </div>
+          </div>
+          <p id="voice-note"></p>
+          <div id="voice-quote" hidden>
+            <strong id="quote-role"></strong>
+            <span id="quote-text" dir="auto"></span>
+            <button class="bare" type="button" id="quote-draft" hidden>转为任务</button>
+          </div>
+        </section>
+        <section class="panel assistant-panel" id="agent-panel" aria-label="语音助手">
+          <div class="control-heading">
+            <h3><span data-icon="spark"></span>现场助手 <span>声网 ConvoAI</span></h3>
+            <button id="auto-mode" class="bare"></button>
+          </div>
+
+          <div class="assistant-intro">
+            <div id="assistant-prompt"></div>
+            <small>下发后就能问。切到「主动」，助手还会提醒签收。</small>
+          </div>
+          <div class="mode-grid" aria-label="AI 模式">
+            <button data-ai-mode="silent"><span data-icon="mute"></span>静默</button>
+            <button data-ai-mode="collab"><span data-icon="link"></span>当前任务</button>
+            <button data-ai-mode="active"><span data-icon="bolt"></span>主动</button>
+            <button data-ai-mode="paused"><span data-icon="pause"></span>暂停</button>
+          </div>
+          <p id="ai-mode-note"></p>
+          <button id="retry-agent" class="button" hidden>重试启动语音助手</button>
+        </section>
+      </div>
+      <footer class="desk-status">
+        <button class="bare" type="button" id="compact-call" hidden></button>
+        <span
+          id="entry-status"
+          class="status"
+          title="仅反映电脑后端的回连情况，音视频另见下方"
+          hidden
+        ></span>
+
+        <div class="signal-strip" id="signal-strip" hidden>
+          <div>
+            <span data-icon="link"></span><span>设备<b id="link-hud">等待</b></span>
+          </div>
+          <div>
+            <span data-icon="signal"></span><span>语音<b id="link-audio">未订阅</b></span>
+          </div>
+          <div>
+            <span data-icon="video"></span><span>视频<b id="link-video">未开启</b></span>
+          </div>
+          <div>
+            <span data-icon="spark"></span><span>ConvoAI<b id="link-agent">待启动</b></span>
+          </div>
+        </div>
+
+        <button class="bare" data-diagnostics aria-label="连接详情">
+          <span data-icon="terminal" aria-hidden="true"></span><span>连接详情</span>
+        </button>
+      </footer>
+    </main>
+    <dialog id="diagnostics" class="diagnostics" aria-labelledby="diag-title">
+      <header class="dialog-header">
+        <h2 id="diag-title">连接详情</h2>
+        <button class="icon-button" data-close="diagnostics" aria-label="关闭">
+          <span data-icon="x" aria-hidden="true"></span>
+        </button>
+      </header>
+      <div class="entry-check">
+        <span data-icon="monitor"></span><strong id="diag-entry"></strong
+        ><span id="diag-probe"></span>
+      </div>
+      <div class="channel-map" aria-label="各条链路的实时状态">
+        <div id="path-hud">
+          <span data-icon="glasses"></span><span>现场设备</span><strong></strong>
+          <p></p>
+        </div>
+        <div id="path-audio">
+          <span data-icon="signal"></span><span>声网 RTC</span><strong></strong>
+          <p></p>
+        </div>
+        <div id="path-video">
+          <span data-icon="video"></span><span>现场视频</span><strong></strong>
+          <p></p>
+        </div>
+        <div id="path-agent">
+          <span data-icon="spark"></span><span>声网 ConvoAI</span><strong></strong>
+          <p></p>
+        </div>
+      </div>
+      <label
+        ><input id="rtc-only" type="checkbox" autocomplete="off" />
+        仅用声网发送电脑麦克风（关麦再开生效）</label
+      >
+      <label
+        ><input type="checkbox" id="agent-relay" autocomplete="off" /> 眼镜听不到 AI
+        时，改由电脑转发助手语音</label
+      >
+      <label id="agent-monitor-row" hidden
+        ><input type="checkbox" id="agent-monitor" autocomplete="off" />
+        电脑也播放助手回答（建议戴耳机）</label
+      >
+      <div id="soundcheck" hidden>
+        <button
+          class="button"
+          type="button"
+          id="send-sample"
+          aria-describedby="sample-status"
+          disabled
+        >
+          给眼镜试音
+        </button>
+        <span id="sample-status" role="status"></span>
+      </div>
+      <div class="assistant-events">
+        <p>
+          <span>助手语音</span>
+          <b><span id="diag-agent-audio"></span><small id="diag-agent-tip"></small></b>
+        </p>
+        <p><span>任务查询</span><b id="diag-lookup"></b></p>
+        <p><span>最近提醒</span><b id="diag-reminder"></b></p>
+      </div>
+      <details id="debug-more">
+        <summary>查看技术参数</summary>
+        <dl id="debug-data"></dl>
+        <button class="button" id="refresh-snapshot" hidden>
+          <span data-icon="refresh"></span>刷新会话快照
+        </button>
+      </details>
+    </dialog>
+    <dialog id="map-dialog" aria-labelledby="map-title">
+      <header class="dialog-header">
+        <h2 id="map-title">SceneSync · 协作原理</h2>
+        <button class="icon-button" aria-label="关闭" data-close="map-dialog">
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="map-scroll">
+        <img
+          src="./scenes/architecture.svg"
+          alt="声网 RTC 对讲与视频、眼镜连续视频中继、对话式 AI 和现场回执的分工。"
+        />
+      </div>
+    </dialog>
+    <dialog id="pair-dialog" aria-labelledby="pair-title">
+      <header class="dialog-header">
+        <h2 id="pair-title">配对手机现场端</h2>
+        <button class="icon-button" aria-label="关闭" data-close="pair-dialog">
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <p><span id="pair-instruction">手机可单独加入，不会接管眼镜通话。</span></p>
+      <img hidden id="pair-qr" alt="现场端一次性配对二维码" /><strong id="pair-code"></strong
+      ><code id="pair-address" hidden></code>
+      <p id="pair-status" role="status"></p>
+      <footer class="dialog-footer">
+        <button class="button" id="pair-copy">复制配对链接</button
+        ><a class="button primary-button" id="pair-link" target="_blank" rel="noopener noreferrer"
+          >打开现场端</a
+        >
+      </footer>
+    </dialog>
+    <dialog id="instruction-dialog" aria-labelledby="instruction-title">
+      <form id="instruction-form">
+        <header class="dialog-header">
+          <h2 id="instruction-title">下发任务与指令</h2>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="关闭"
+            data-close="instruction-dialog"
+          >
+            <span data-icon="x"></span>
+          </button>
+        </header>
+        <label for="instruction">现场人员要做什么</label>
+        <input id="instruction" required maxlength="200" autocomplete="off" />
+        <label class="checkbox"
+          ><input type="checkbox" id="instruction-voice" /> 请现场助手代传</label
+        >
+        <p id="instruction-note"></p>
+        <footer class="dialog-footer">
+          <button class="button" type="button" data-close="instruction-dialog">取消</button
+          ><button type="submit" class="button primary-button">下发任务</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="connection-dialog" aria-labelledby="connection-title">
+      <form id="connection-form">
+        <header class="dialog-header">
+          <h2 id="connection-title">手动连接工作台</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-close="connection-dialog"
+            aria-label="关闭"
+          >
+            <span data-icon="x" aria-hidden="true"></span>
+          </button>
+        </header>
+        <p id="token-help">
+          在电脑上双击「v20.10-启动固定域名」可自动连接。也可在这里填写本组的
+          <code>BACKEND_API_TOKEN</code>。
+        </p>
+        <p id="token-note">令牌只用于当前页面，请勿发给现场人员。</p>
+        <label for="token">工作台令牌</label>
+        <input
+          id="token"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          required
+          aria-describedby="token-help token-note"
+          placeholder="粘贴 BACKEND_API_TOKEN 的值"
+        />
+        <p id="connect-error" class="form-error" role="alert" hidden></p>
+        <footer class="dialog-footer">
+          <button type="button" class="button" data-close="connection-dialog">取消</button
+          ><button type="submit" class="button primary-button" id="connect-submit">连接</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+      <form id="task-form">
+        <header class="dialog-header">
+          <h2 id="task-dialog-title">新建场景任务</h2>
+          <button type="button" class="icon-button" data-close="task-dialog" aria-label="关闭">
+            <span data-icon="x" aria-hidden="true"></span>
+          </button>
+        </header>
+        <label for="task-title">任务标题</label
+        ><input id="task-title" maxlength="200" required placeholder="拍摄一段交代环境的全景" />
+        <label for="task-shot">区域 / 点位 <span class="muted">（选填）</span></label
+        ><input id="task-shot" maxlength="200" placeholder="外景 · 全景" />
+        <p id="task-error" class="form-error" role="alert" hidden></p>
+        <footer class="dialog-footer">
+          <button type="button" class="button" data-close="task-dialog">取消</button
+          ><button type="submit" class="button primary-button" id="task-submit">创建任务</button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

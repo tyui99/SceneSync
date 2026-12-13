@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>导演走戏 · 第 07 场 过道横移</title>
+<style>body{background:#071115;color:#eee;text-align:center;margin:0;font:17px sans-serif}canvas{width:min(100%,1280px);display:block;margin:auto}button{padding:12px;color:#71f1c0;background:#13272c;border:0;font-size:16px;margin:5px;cursor:pointer}input{width:min(90vw,750px);accent-color:#6ff1bf}</style>
+<canvas width="1280" height="720" aria-label="摄影机横移速度影响从门框后看到演员的时机"></canvas>
+<p><button id="one">第一条 · 提前露出</button><button id="two">第二条 · 等半拍</button><button id="pause">暂停</button></p><input aria-label="逐帧比较" type=range min=0 max=1600 value=0>
+<script>
+const c=document.querySelector('canvas').getContext('2d'),slider=document.querySelector('input'),mint='#78f5c5',gold='#ffd080',grey='#adc1c8',white='#f5f6ed'
+function label(x,y,s,size,col=white){c.font='600 '+size+'px "PingFang SC",sans-serif';c.fillStyle=col;c.fillText(s,x,y)}
+function line(x,y,X,Y,w,col){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function frame(time){
+let take=time>=8,t=Math.min(1.1,(time%8)/6),turn=t>=.7
+const X=410+370*Math.min(1,take?Math.max(0,(t-.17)/.7):t/.68),Y=502,A=354,B=192,H=326,E=500
+const hit=A+(X-A)*(H-B)/(Y-B),visible=hit>E,col=take?mint:gold
+c.fillStyle='#071419';c.fillRect(0,0,1280,720)
+label(52,55,'SceneSync    /    07 场    过道内景    ·    走位示意',23,mint)
+label(52,120,take?'第二条，等她回头再移出门框。':'第一条，观众太早看见她了。',43)
+label(1008,54,'俯视图   /   非实测',21,grey)
+c.fillStyle='#10242b';c.fillRect(50,147,793,415)
+for(let x=75;x<840;x+=40)line(x,150,x,560,1,'#1b333a')
+for(let y=165;y<560;y+=40)line(50,y,842,y,1,'#1b333a')
+const angle=Math.atan2(B-Y,A-X)
+c.fillStyle=visible?'#77f7bf25':'#ffcc8222';c.beginPath();c.moveTo(X,Y)
+for(let k=-36;k<=36;k++){let r=angle+k*.009,dx=Math.cos(r),dy=Math.sin(r),len=Math.min(-318/dy,(60-X)/dx),d=(H-Y)/dy;if(X+d*dx<=E)len=Math.min(len,d);c.lineTo(X+dx*len,Y+dy*len)}c.fill()
+line(X,Y,visible?A:hit,visible?B:H,3,visible?mint:gold)
+line(51,H,E,H,18,'#d5c8ad');label(79,299,'墙',22,grey);label(487,298,'门框',22,white)
+dot(A,B,18,white);dot(A+(turn?13:-13),B+(turn?12:-12),7,mint);label(393,204,turn?'演员已回头':'演员背对门口',22,white)
+c.setLineDash([9,8]);line(410,Y,780,Y,4,'#a3bac6');c.setLineDash([])
+for(const [x,s] of [[410,'A'],[692,'B'],[780,'C']]){dot(x,Y,5,white);label(x-9,547,s,21,grey)}
+c.save();c.translate(X,Y);c.rotate(angle);c.fillStyle=col;c.fillRect(-21,-14,37,28);c.fillRect(18,-8,12,16);c.restore()
+label(80,491,'摄影机横移 →',24,col);label(80,531,'镜头始终朝向演员',19,grey)
+label(885,198,'导演在等什么？',29);label(885,252,'“我想先听见钥匙响，',26);label(885,294,'她回头，观众才看见她。”',26)
+label(885,370,visible?(turn?'人已入画':'提前入画'):'门框遮挡中',40,visible&&!turn?gold:mint)
+label(885,423,take?'摄影在 A 点稍等，再横移。':'起步太早，人会提前露出来。',22,grey)
+label(885,468,'镜头朝向偏离墙面法线',21,grey);label(885,522,Math.round(Math.atan((X-A)/(Y-B))*180/Math.PI)+'°',38,col)
+let f=(A+(E-A)*(Y-B)/(H-B)-410)/370,p=take?.17+.7*f:.68*f
+line(67,629,1209,629,5,'#385058');line(67,629,67+Math.min(t,1)*1142,629,5,col)
+for(const [v,y,s] of [[.7,603,'演员回头'],[p,677,'越过遮挡']]){let x=67+1142*v;line(x,615,x,645,3,white);label(x-45,y,s,21)}
+label(66,603,'开机',19,grey);label(1145,603,'落幅',19,grey)
+slider.value=Math.round(time*100)
+}
+let playing=true,clock=0,last=performance.now()
+function loop(now){if(playing){clock=(clock+(now-last)/1000)%16;frame(clock)}last=now;requestAnimationFrame(loop)}
+one.onclick=()=>{clock=0;frame(clock)};two.onclick=()=>{clock=8;frame(clock)}
+pause.onclick=()=>{playing=!playing;pause.textContent=playing?'暂停':'继续'}
+slider.oninput=()=>{playing=false;pause.textContent='继续';clock=Math.min(15.99,slider.value/100);frame(clock)}
+requestAnimationFrame(loop)
+</script></html>

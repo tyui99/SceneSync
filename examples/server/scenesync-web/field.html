@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1017" />
+    <meta name="referrer" content="no-referrer" />
+    <title>SceneSync 现场端</title>
+    <link rel="stylesheet" href="./field.css" />
+    <script type="module" src="./field.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="previous" d="m14 5-7 7 7 7" />
+        <path id="next" d="m10 5 7 7-7 7" />
+        <g id="task-icon">
+          <path
+            d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 3h8v4H8zM8 13l3 3 5-5"
+          />
+        </g>
+        <g id="photo-icon">
+          <path
+            d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"
+          />
+          <circle cx="12" cy="13" r="3.5" />
+        </g>
+        <g id="mic-icon">
+          <rect x="9" y="3" width="6" height="12" rx="3" />
+          <path d="M5 11a7 7 0 0 0 14 0m-7 7v3M9 21h6" />
+        </g>
+      </defs>
+    </svg>
+    <header>
+      <svg class="brand" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3M4 16v3a1 1 0 0 0 1 1h3m4-12 4 4-4 4-4-4z"
+        />
+      </svg>
+      <strong>SceneSync</strong><span class="product">现场端</span>
+      <span id="sync" role="status"></span>
+      <button id="stop" hidden>退出</button>
+    </header>
+    <main>
+      <p id="insecure" class="warning" hidden>开麦和实时视频需要可信 HTTPS 或本机地址。</p>
+      <section id="pairing" aria-labelledby="join-title">
+        <div class="intro">
+          <svg class="pair-art" viewBox="0 0 344 166" aria-hidden="true">
+            <defs>
+              <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r=".8" fill="#40566b" stroke="none" />
+              </pattern>
+              <linearGradient id="device" x2="0" y2="1">
+                <stop stop-color="#233746" />
+                <stop offset="1" stop-color="#121e29" />
+              </linearGradient>
+            </defs>
+            <rect width="344" height="166" fill="url(#dots)" stroke="none" />
+            <g stroke="#8fa9bd" fill="url(#device)">
+              <rect x="17" y="43" width="111" height="74" rx="7" />
+              <path d="M17 102h111m-63 15-3 11h21l-3-11m-26 11h37" />
+              <rect x="240" y="26" width="65" height="114" rx="11" />
+              <path d="M266 34h13m-13 98h13" />
+            </g>
+            <g stroke="#8fa9bd">
+              <rect x="30" y="56" width="43" height="33" rx="3" />
+              <path d="M84 58h30M84 68h21m-21 16h30" />
+            </g>
+            <g stroke-width="2.4">
+              <path d="M38 73h5l4-9 6 18 5-12 3 3h5" />
+              <rect x="253" y="58" width="39" height="44" rx="5" />
+              <path d="m263 81 7 7 13-15" />
+            </g>
+            <path d="M128 83h112" stroke-dasharray="2 5" />
+            <g transform="translate(184 83)">
+              <circle r="32" stroke="#24514b" fill="#102723" />
+              <circle r="25" stroke="#46cda7" fill="#113a32" />
+              <path stroke-width="2.6" d="M-14-3v6m7-12V9M0-14v28M7-7V7m7-10v6" />
+            </g>
+          </svg>
+          <div class="uses">
+            <span
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#task-icon" /></svg
+              >签收任务</span
+            >
+            <span
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic-icon" /></svg
+              >声网对讲</span
+            >
+            <span
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#photo-icon" /></svg
+              >回传照片</span
+            >
+          </div>
+        </div>
+        <div class="entry">
+          <h1 id="join-title">加入现场协作</h1>
+          <p id="pair-guide">请负责人在电脑端点「配对手机」，把码发给你。</p>
+          <form id="pair-form" autocomplete="off">
+            <label for="code">一次性配对码 <span>10 位 · 5 分钟有效</span></label>
+            <input
+              id="code"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              required
+              maxlength="24"
+              enterkeyhint="go"
+              placeholder="输入字母和数字"
+              aria-describedby="pair-note"
+            />
+            <button id="join" class="primary">
+              <span id="join-label">加入现场</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+            </button>
+          </form>
+          <p class="safe">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 4 6v5q0 7 8 10 8-3 8-10V6ZM8 12l3 3 5-6" />
+            </svg>
+            加入后仅收听，麦克风和相机默认关闭
+          </p>
+          <p id="pair-note" role="status"></p>
+        </div>
+      </section>
+      <section id="live" hidden>
+        <div id="stage">
+          <div class="row">
+            <h1 id="phase">同步现场…</h1>
+            <span id="scene"></span>
+          </div>
+          <div id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="work">
+          <section class="card incoming">
+            <div class="row">
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m3 10 6-1 10-5v15L9 14l-6-1zm6-1v5l2 6H7l-2-6m17-5v5" /></svg
+                >现场指令
+              </h2>
+              <small id="command-meta"></small>
+              <nav id="command-nav" aria-label="切换指令" hidden>
+                <button id="command-prev" aria-label="上一条指令">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#previous" /></svg>
+                </button>
+                <span id="command-count"></span>
+                <button id="command-next" aria-label="下一条指令">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#next" /></svg>
+                </button>
+              </nav>
+            </div>
+            <div id="commands" aria-live="polite" aria-atomic="true"></div>
+          </section>
+          <section class="card assigned">
+            <div class="row">
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#task-icon" /></svg>我的任务
+              </h2>
+              <small id="pending"></small>
+              <nav id="task-nav" aria-label="切换任务" hidden>
+                <button id="task-prev" aria-label="上一项任务">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#previous" /></svg>
+                </button>
+                <span id="task-count"></span>
+                <button id="task-next" aria-label="下一项任务">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#next" /></svg>
+                </button>
+              </nav>
+            </div>
+            <div id="tasks" aria-live="polite"></div>
+          </section>
+        </div>
+        <div id="preview" hidden><img id="photo" alt="本机待发送的照片" /></div>
+        <section class="photos" aria-label="照片回传">
+          <div class="actions" id="pick">
+            <button id="shoot" aria-describedby="privacy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#photo-icon" /></svg>拍照回传
+            </button>
+            <button id="choose" aria-describedby="privacy">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <circle cx="8" cy="9" r="1.5" />
+                <path d="m3 17 6-5 4 4 3-3 5 4" /></svg
+              >相册选图
+            </button>
+          </div>
+          <input type="file" id="camera" accept="image/*" capture="environment" hidden />
+          <input type="file" id="gallery" accept="image/*" hidden />
+          <div class="actions" id="confirm" hidden>
+            <button id="discard">取消</button>
+            <button id="send" class="primary" aria-describedby="privacy">确认上传</button>
+          </div>
+          <p id="privacy"></p>
+          <p id="photo-note" role="status" hidden></p>
+        </section>
+        <section class="card voice" aria-label="声网实时通话">
+          <div class="row">
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg
+              >声网 RTC
+            </h2>
+            <span id="rtc-state" role="status"></span>
+            <span id="network"></span>
+            <button id="play" hidden>恢复声音</button>
+            <button id="retry" hidden>重连</button>
+          </div>
+          <p id="fallback" hidden>请检查网络和 HTTPS 连接，仍可签收任务和传照片。</p>
+          <div class="meters" aria-hidden="true">
+            <span>本机</span><i id="local-level"></i><span>远端</span><i id="remote-level"></i>
+          </div>
+          <div class="actions">
+            <button id="mic" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mic-icon" /></svg
+              ><span id="mic-label">开麦对讲</span>
+            </button>
+            <button id="camera-toggle" aria-pressed="false" aria-describedby="camera-hint" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="6" width="13" height="12" rx="2" />
+                <path d="m16 10 5-3v10l-5-3" />
+              </svg>
+              <span id="camera-label">开视频</span>
+            </button>
+            <button id="agent" aria-describedby="ai-hint" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m10 4 2.2 6.7L19 13l-6.8 2.2L10 22l-2.2-6.8L1 13l6.8-2.3zM19 2v6m-3-3h6" />
+              </svg>
+              <span id="agent-label">启用 AI</span>
+            </button>
+          </div>
+          <div id="camera-panel">
+            <select id="facing" aria-label="优先使用的镜头">
+              <option value="environment">后置优先</option>
+              <option value="user">前置优先</option>
+            </select>
+            <div id="local-camera" aria-label="手机相机预览" hidden></div>
+            <div>
+              <span id="camera-state" role="status" hidden></span>
+              <p id="camera-hint"></p>
+              <p id="ai-hint"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <aside id="notice" role="status" hidden></aside>
+  </body>
+</html>

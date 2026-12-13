@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 204" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>第一视角协作 · 眼镜与语音</title>
+  <defs>
+    <linearGradient id="rim" x2=".4" y2="1">
+      <stop stop-color="#a6e9e6"/><stop offset=".12" stop-color="#4f8995"/><stop offset=".26" stop-color="#2b5060"/><stop offset=".55" stop-color="#102b38"/><stop offset="1" stop-color="#527e86"/>
+    </linearGradient>
+    <linearGradient id="body" x2=".1" y2="1">
+      <stop stop-color="#254354"/><stop offset=".26" stop-color="#183341"/><stop offset=".88" stop-color="#0d1d2a"/><stop offset="1" stop-color="#223d48"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#5aeccd" stop-opacity=".48"/><stop offset=".34" stop-color="#2b847d" stop-opacity=".22"/><stop offset=".36" stop-color="#1c716a" stop-opacity=".1"/><stop offset=".65" stop-color="#163f50" stop-opacity=".48"/><stop offset="1" stop-color="#57c0b7" stop-opacity=".33"/>
+    </linearGradient>
+    <linearGradient id="bevel"><stop stop-color="#a8ddee"/><stop offset=".42" stop-color="#5497a5"/><stop offset="1" stop-color="#66dfc7"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#55ffd0" stop-opacity=".56"/><stop offset="1" stop-color="#55ffd0" stop-opacity="0"/></radialGradient>
+    <path id="lens" d="M16 16Q41 11 78 14Q97 15 95 32L89 53Q85 67 68 68L41 69Q20 70 16 54L11 29Q10 19 16 16Z"/>
+    <g id="left">
+      <use href="#lens" fill="url(#glass)" stroke="#67ccbb" stroke-width="1.3"/>
+      <path d="M14 36L36 15M18 51L57 14M22 59L69 14" stroke="#a6fff4" stroke-opacity=".13" stroke-width="3"/>
+      <path d="M9 18L-6 12L-4 5Q4 -1 30 0L80 1Q109 2 111 21L105 31L96 57Q92 73 75 75L38 76Q11 76 7 55L2 30L-4 26L-6 12L9 18ZM16 16Q41 11 78 14Q97 15 95 32L89 53Q85 67 68 68L41 69Q20 70 16 54L11 29Q10 19 16 16Z" fill-rule="evenodd" fill="url(#body)" stroke="url(#rim)" stroke-width="1.8"/>
+      <path d="M-3 6Q32 -1 81 4Q104 5 108 18" stroke="#92c0d4" opacity=".62" stroke-width="1.3"/>
+      <path d="M14 17Q45 10 82 14M18 58Q24 72 51 69" stroke="#9de3d8" opacity=".75"/>
+      <path d="M96 53l5-14 4-2 1 4-5 14q-4 3-5-2Z" fill="#395368" stroke="#6698a4"/>
+    </g>
+    <g id="wave" stroke="#57d8bc">
+      <path d="M0 0H30M84 0H107" stroke-dasharray="2 6" opacity=".5"/>
+      <path d="M34 -3V3M40 -7V7M46 -14V14M52 -5V5M58 -21V21M64 -12V12M70 -5V5M76 -9V9M82 -2V2" stroke-width="2.6" opacity=".8"/>
+    </g>
+  </defs>
+  <ellipse cx="244" cy="174" rx="151" ry="20" fill="url(#glow)" opacity=".18"/>
+  <g stroke="#386975" opacity=".7">
+    <ellipse cx="244" cy="171" rx="119" ry="14" stroke-dasharray="2 6"/>
+    <path d="M103 48V36H118M370 36H385V48M103 147V159H118M370 159H385V147"/>
+  </g>
+  <use href="#wave" transform="translate(8 108)"/><use href="#wave" transform="translate(480 108) scale(-1 1)"/>
+  <g transform="translate(123 68) skewY(-4)">
+    <g fill="url(#body)" stroke="url(#rim)" stroke-width="1.7">
+      <path d="M0 9L48 -21Q55 -25 76 -27L129 -30Q139 -30 141 -22L141 -18Q141 -14 137 -17L131 -22L72 -13L45 6L2 24Z"/>
+      <path d="M234 8L202 -34Q196 -39 180 -39L131 -40Q107 -40 104 -22Q103 -17 108 -21L116 -28L178 -26L216 20L233 26Z"/>
+    </g>
+    <path d="M226 13L197 -21L188 -29L139 -34M7 12L56 -17L101 -23" stroke="#84b7bf" opacity=".65"/>
+    <use href="#left"/><use href="#left" transform="translate(234)scale(-1 1)"/>
+    <path d="M95 4Q116 10 139 4L128 26Q118 17 106 26Z" fill="url(#body)"/>
+    <path d="M94 4Q116 11 140 4M104 27Q117 16 130 27" stroke="url(#bevel)" stroke-width="1.5"/>
+    <circle cx="4" cy="14" r="6" fill="#0a1923" stroke="#7197a3"/>
+    <circle cx="4" cy="14" r="2.6" fill="#304f5c" stroke="#89e6d6"/>
+    <circle cx="230" cy="14" r="16" fill="url(#glow)"/>
+    <circle cx="230" cy="14" r="3.1" fill="#9affdf"/>
+    <path d="M168 43H172L178 35L184 48L190 29L196 43H202" stroke="#66f9d1" stroke-width="1.7"/>
+  </g>
+</svg>

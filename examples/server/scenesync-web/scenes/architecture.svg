@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">SceneSync 从现场对讲到人工核验</title>
+  <desc id="description">Rokid 眼镜通过双向 WHIP 接入声网 RTC，负责人在电脑上主动开麦。ConvoAI 只订阅现场语音，通过只读工具或同步摘要查任务，主动模式在空闲时提醒签收和回图。视频独立传输，支持视频发送的眼镜宿主可尝试 WHIP 直推，也可用 MediaRecorder 经 WSS 送电脑解码，再手动转推同一频道。手机在独立会话里可主动用声网推视频。任务由现场签收，调整后拍照回传，由负责人核验。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;  }
+      .lines { stroke-linecap: round; stroke-linejoin: round; fill: none }
+      .hardware { stroke: #b3c7da; stroke-width: 2.6; fill: #152332 }
+    </style>
+    <linearGradient id="voice">
+      <stop stop-color="#111d28"/>
+      <stop offset=".5" stop-color="#112d2d"/>
+      <stop offset="1" stop-color="#111d28"/>
+    </linearGradient>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="1.1" fill="#2e475b"/>
+    </pattern>
+    <path id="arrow" d="M0 0h66m-9-7 9 7-9 7"/>
+    <path id="double" d="M0 0h192m-182-8-10 8 10 8m172-16 10 8-10 8"/>
+  </defs>
+  <rect width="1280" height="720" fill="#0c1119"/>
+  <text x="36" y="64" font-size="37" font-weight="700" fill="#eef5fb">从现场对讲到人工核验</text>
+  <g class="lines" stroke="#59edc2" stroke-width="3" transform="translate(1058 35)">
+    <path d="M9 0H0v9m23-9h9v9M0 23v9h9m14 0h9v-9M16 8l8 8-8 8-8-8z"/>
+  </g>
+  <text x="1105" y="60" font-size="25" font-weight="650" fill="#eef5fb">SceneSync</text>
+
+  <!-- Live voice and the agent share the RTC channel. -->
+  <rect x="36" y="97" width="1208" height="218" rx="22" fill="url(#voice)" stroke="#2f594f"/>
+  <rect x="58" y="115" width="187" height="131" fill="url(#grid)"/>
+  <rect x="1036" y="115" width="187" height="131" fill="url(#grid)"/>
+  <g class="lines">
+      <g transform="translate(78 171) scale(.92)">
+        <path d="m3 7 25-36q4-5 13-5h30m86 42-23-35q-5-7-14-7h-16" stroke="#8eaac5" stroke-width="5"/>
+        <path class="hardware" d="M1 5Q23-3 57 3l10 3q12 4 24 0l10-3q34-6 56 2v13l-5 4-5 21q-2 12-18 13h-15q-14-1-19-13l-8-21q-7-6-15 0l-8 21q-5 12-19 13H29q-15-1-18-13L6 22l-5-4z"/>
+        <path d="M14 12q24-4 49 2l-7 25q-3 9-14 9H31q-10 0-12-9zm130 0q-24-4-49 2l7 25q3 9 14 9h11q10 0 12-9z" fill="#0a1621" stroke="#6e899f" stroke-width="1.5"/>
+        <circle cx="8" cy="12" r="3.4" fill="#59edc2"/>
+        <path d="M108 22h25m-23 7h16m-14 7h8" stroke="#59edc2" stroke-width="2.5"/>
+        <path d="M26 32l10-11m-2 14 7-8" stroke="#526e8c" stroke-width="2"/>
+      </g>
+  </g>
+    <g class="lines" transform="translate(1058 127) scale(.8)">
+      <rect class="hardware" width="176" height="124" rx="10"/>
+      <path d="M1 105h174m-100 19-6 20h38l-6-20m-51 20h76" stroke="#b3c7da" stroke-width="2.6"/>
+      <circle cx="88" cy="115" r="2" fill="#59edc2"/>
+      <path d="M14 14h29m87 0h31" stroke="#6c879e" stroke-width="3"/>
+      <rect x="11" y="24" width="94" height="69" rx="4" fill="#0e1722" stroke="#496681" stroke-width="1.6"/>
+      <path d="M12 73h92" stroke="#496681" stroke-width="1.5"/>
+      <path d="M24 47h19v18a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5z" fill="#fb816a"/>
+      <path d="M43 51h3a6 6 0 0 1 0 12h-3" stroke="#fb816a" stroke-width="3"/>
+      <path d="m57 70 7-18 13 3 14-3 4 18-18 3zm20-15v17" stroke="#b3c7da" stroke-width="2"/>
+      <path d="M117 34l4 4 7-9m-11 25 4 4 7-9" stroke="#59edc2" stroke-width="2.6"/>
+      <path d="M136 34h25m-25 20h19" stroke="#8ca9c1" stroke-width="3"/>
+      <rect x="115" y="72" width="49" height="19" rx="5" fill="#174b47"/>
+      <path d="m134 81 4 4 7-8" stroke="#59edc2" stroke-width="2.5"/>
+    </g>
+  <g text-anchor="middle">
+    <text x="151" y="281" font-size="25" font-weight="650" fill="#eef5fb">Rokid 眼镜</text>
+    <text x="1129" y="281" font-size="25" font-weight="650" fill="#eef5fb">电脑工作台</text>
+    <text x="373" y="158" font-size="21" font-weight="600" fill="#59edc2">双向 WHIP</text>
+    <text x="907" y="158" font-size="21" font-weight="600" fill="#59edc2">实时对讲</text>
+    <g class="lines" stroke="#59edc2" stroke-width="2.8">
+      <use href="#double" x="277" y="178"/>
+      <use href="#double" x="811" y="178"/>
+    </g>
+    <text x="373" y="212" font-size="19" font-weight="400" fill="#aec1d4">现场边做边问</text>
+    <text x="907" y="212" font-size="19" font-weight="400" fill="#aec1d4">负责人主动开麦</text>
+  </g>
+  <rect x="495" y="129" width="290" height="88" rx="16" fill="#133f39" stroke="#46aa8d"/>
+  <path class="lines" d="M530 174h6m7-11v22m7-31v40m8-27v14m8-21v28m7-20v12m7-6h6" stroke="#59edc2" stroke-width="4"/>
+  <text x="610" y="185" font-size="31" font-weight="700" fill="#59edc2">声网 RTC</text>
+  <path d="M640 217v23" stroke="#46aa8d" stroke-width="2"/>
+  <rect x="256" y="239" width="768" height="53" rx="14" fill="#0d2024" stroke="#2d5249"/>
+  <text x="286" y="273" font-size="21" font-weight="600" fill="#59edc2">声网 ConvoAI</text>
+  <path d="M451 252v26" stroke="#356659" stroke-width="1.5"/>
+  <text x="477" y="273" style="font-size:21px" font-size="22" font-weight="500" fill="#eef5fb">查询待办与签收进度，空闲时提醒补签或回图。</text>
+
+  <!-- Video is independently authorized. The WSS route can stay local. -->
+  <rect x="36" y="332" width="1208" height="226" rx="22" fill="#101e2d" stroke="#2d4867"/>
+  <g class="lines" stroke="#80bfff" stroke-width="2.4">
+    <rect x="68" y="358" width="27" height="20" rx="4"/>
+    <path d="m95 364 11-6v20l-11-6"/>
+  </g>
+  <text x="121" y="377" font-size="25" font-weight="650" fill="#80bfff">独立视频通道</text>
+  <text x="1209" y="375" text-anchor="end" font-size="19" font-weight="400" fill="#aec1d4">共享开启后，由现场人员决定是否发送视频</text>
+  <path d="M67 395h1145M67 445h1145M67 495h1145" stroke="#23394f"/>
+  <g text-anchor="middle">
+    <g class="lines" stroke="#6b9dcb" stroke-width="2.4">
+      <use href="#arrow" x="284" y="420"/><use href="#arrow" x="603" y="420"/><use href="#arrow" x="911" y="420"/>
+      <use href="#arrow" x="284" y="470"/><use href="#arrow" x="603" y="470"/><use href="#arrow" x="911" y="470"/>
+      <use href="#arrow" x="284" y="520"/><use href="#arrow" x="603" y="520"/><use href="#arrow" x="911" y="520"/>
+    </g>
+    <text x="164" y="428" font-size="21" font-weight="600" fill="#80bfff">眼镜支持视频发送</text>
+    <text x="164" y="478" font-size="21" font-weight="600" fill="#80bfff">眼镜仅支持录制</text>
+    <text x="164" y="528" font-size="21" font-weight="600" fill="#80bfff">手机独立会话</text>
+    <text x="478" y="428" font-size="22" font-weight="500" fill="#eef5fb">尝试 WHIP 直推</text>
+    <text x="478" y="478" font-size="22" font-weight="500" fill="#eef5fb">MediaRecorder 分段</text>
+    <text x="478" y="528" font-size="22" font-weight="500" fill="#eef5fb">本人开启相机</text>
+    <text x="790" y="428" font-size="22" font-weight="500" fill="#eef5fb">声网 RTC</text>
+    <text x="790" y="478" font-size="22" font-weight="500" fill="#eef5fb">WSS 至电脑解码</text>
+    <text x="790" y="528" font-size="22" font-weight="500" fill="#eef5fb">声网 RTC</text>
+    <text x="1100" y="428" font-size="22" font-weight="500" fill="#eef5fb">电脑订阅视频</text>
+    <text x="1100" y="478" font-size="22" font-weight="500" fill="#eef5fb">可手动转推同频道</text>
+    <text x="1100" y="528" font-size="22" font-weight="500" fill="#eef5fb">电脑订阅视频</text>
+  </g>
+
+  <!-- Task delivery, acknowledgement and human review use SceneSync. -->
+  <rect x="36" y="575" width="1208" height="110" rx="22" fill="#221f1b" stroke="#5d4a31"/>
+  <g class="lines" stroke="#ffcb7c" stroke-width="2.5">
+    <rect x="72" y="609" width="33" height="42" rx="5"/>
+    <path d="M82 604h13v10H82z" fill="#221f1b"/>
+    <path d="m80 632 6 6 11-13"/>
+    <use href="#arrow" x="500" y="631"/><use href="#arrow" x="706" y="631"/><use href="#arrow" x="962" y="631"/>
+  </g>
+  <text x="123" y="627" font-size="25" font-weight="650" fill="#ffcb7c">任务与核验</text>
+  <text x="123" y="654" font-size="19" font-weight="400" fill="#aec1d4">SceneSync 服务</text>
+  <path d="M312 602v56" stroke="#5d4a31" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="410" y="639" font-size="22" font-weight="500" fill="#eef5fb">下发指令</text>
+    <text x="639" y="639" font-size="22" font-weight="500" fill="#eef5fb">现场签收</text>
+    <text x="862" y="639" font-size="22" font-weight="500" fill="#eef5fb">手动拍照回传</text>
+    <text x="1123" y="639" font-size="25" font-weight="650" fill="#ffcb7c">负责人核验</text>
+  </g>
+</svg>

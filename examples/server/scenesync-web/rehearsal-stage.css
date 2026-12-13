@@ -1,0 +1,58 @@
+/* Only the dedicated local director's iframe loads these presentation styles. */
+@media (min-width: 940px) {
+  .rehearsal body {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .rehearsal .dashboard {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .rehearsal
+    :is(
+      .topbar,
+      .voice-panel,
+      .assistant-panel,
+      #templates,
+      .draft-meta,
+      .desk-tabs,
+      #capture,
+      .rtc-actions #rtc-expand
+    ) {
+    display: none !important;
+  }
+  .rehearsal .inspector {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .rehearsal #desk-work {
+    height: 100%;
+    padding: 0 24px;
+    grid-row: 1;
+  }
+  .rehearsal #compose {
+    justify-content: center;
+  }
+  .rehearsal #draft {
+    font-size: 20px;
+    min-height: 96px;
+  }
+  .rehearsal .quick-body {
+    justify-content: center;
+  }
+  .rehearsal #quick-title-text {
+    font-size: 26px;
+  }
+  .rehearsal #quick-status {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .rehearsal .steps {
+    margin-block: 14px;
+  }
+  .rehearsal :is(.quick-actions button, #send-draft) {
+    min-height: 48px;
+    font-size: 17px;
+  }
+  .rehearsal #task-receipt {
+    font-size: 15px;
+  }
+}

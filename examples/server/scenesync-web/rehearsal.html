@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SceneSync · 双端联演</title>
+    <link rel="icon" href="data:," />
+    <base href="/scenesync/" />
+    <link rel="stylesheet" href="rehearsal.css" />
+    <script type="module" src="rehearsal.js"></script>
+  </head>
+  <body>
+    <header class="ribbon">
+      <h1>
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="3" />
+          <path d="M14 5v14M6 12h4m-2-2 2 2-2 2" /></svg
+        >双端联演
+      </h1>
+      <span class="flag">仅本机</span
+      ><span class="scope">真实任务与回执 · 浏览器 WebRTC · 未连接声网云端</span>
+      <div class="switch">
+        <button id="desk-tab">工作台</button><button id="hud-tab">眼镜</button>
+      </div>
+      <button id="full" class="plain">完整排练</button
+      ><button id="exercise" class="plain">蓝杯实操</button
+      ><button id="empty" class="plain">空白开始</button
+      ><button id="reset" class="plain">重新联演</button>
+    </header>
+    <main>
+      <iframe id="desk" title="负责人工作台" allow="microphone 'self'; fullscreen 'self'"></iframe>
+      <aside>
+        <section class="device">
+          <div class="line">
+            <h2>虚拟眼镜 · 镜腿操作</h2>
+            <small class="light" id="hud-state">正在启动 Ink</small>
+          </div>
+          <div class="glass">
+            <canvas id="visor" width="448" height="150" aria-label="Rokid Ink 眼镜界面"></canvas>
+            <div id="loading">正在打开眼镜应用…</div>
+          </div>
+          <div class="keys">
+            <button id="left" title="键盘左方向键">← 左滑</button>
+            <button id="tap" class="main" title="键盘回车键">点按</button>
+            <button id="right" title="键盘右方向键">右滑 →</button>
+          </div>
+        </section>
+        <section class="guide">
+          <div class="line">
+            <h3 id="step-title">正在建立会话</h3>
+            <small id="counter">准备中</small>
+          </div>
+          <p id="step-text" aria-live="polite">等待工作台与眼镜交换第一条消息。</p>
+          <div class="nav"><button id="step" hidden></button></div>
+        </section>
+        <section class="query">
+          <div class="line">
+            <h3>模拟眼镜语音提问</h3>
+            <small>本机规则查询</small>
+          </div>
+          <div class="row">
+            <button id="next">下一项是什么？</button><button id="count">几项没签收？</button>
+          </div>
+          <p id="answer" aria-live="polite">本机查单仅显示文字。真机可直接开口问。</p>
+        </section>
+        <section class="media">
+          <div class="line">
+            <h3 id="media-title">现场采集</h3>
+            <small id="media-state" class="light">等待连接</small>
+          </div>
+          <video id="local" muted playsinline hidden></video>
+          <div class="row">
+            <button id="cast">投眼镜屏</button><button id="camera">摄像头</button
+            ><button id="screen">共享窗口</button><button id="choose">选照片</button>
+          </div>
+          <div class="row">
+            <button id="mic">开麦</button><button id="play">收听</button
+            ><button id="capture" disabled>拍照回传</button>
+          </div>
+          <p id="help">采集默认关闭。同机对讲请戴耳机。</p>
+        </section>
+        <input type="file" id="photo" accept="image/*" hidden />
+        <div role="status" id="notice" hidden></div>
+      </aside>
+    </main>
+    <dialog id="confirm">
+      <h2 id="preview-title">确认回传照片</h2>
+      <img alt="将要回传的真实照片" id="preview" />
+      <p id="match"></p>
+      <div class="row">
+        <button id="cancel">取消</button><button id="send" class="main">回传本机</button>
+      </div>
+    </dialog>
+  </body>
+</html>
