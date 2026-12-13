@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="导演在监视器前，怎么核对道具师手边的变化？拖动两张照片，试一次片场同频的道具复位。">
+<title>片场同频 · 红杯复位排练</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081012;color:#fff7e9;font:16px/1.6 system-ui,sans-serif;--mint:#88eed1;--dim:#b2c2c1}
+main{width:min(1140px,92vw);margin:auto}
+nav,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{padding:24px 0;border-bottom:1px solid #2c393b}
+a{color:var(--mint);text-underline-offset:5px}
+nav a,footer a{text-decoration:none}
+nav b{margin-right:auto;letter-spacing:.05em}
+header{margin:5vh 0 3vh}
+small,footer{color:var(--dim);font-size:14px}
+h1{font-size:clamp(28px,4vw,52px);line-height:1.25;margin:10px 0;letter-spacing:-.04em}
+section{display:grid;grid-template-columns:2.25fr 1fr;gap:4vw;align-items:center}
+figure{margin:0}
+.frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#172327;border-radius:12px}
+.frame img{position:absolute;width:100%;height:200%;left:0;top:0}
+#after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+#after img{top:-100%}
+#divider{position:absolute;left:var(--pos);height:100%;border-left:2px solid white;pointer-events:none}
+#divider span{position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;color:#102020;border-radius:50%;width:44px;line-height:44px;text-align:center;font-size:24px}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.frame:focus-within{outline:3px solid var(--mint);outline-offset:4px}
+.tools{color:var(--dim);margin-top:12px;font-size:14px;gap:8px}
+button{font:inherit;cursor:pointer;border:1px solid #486163;border-radius:7px;padding:8px 14px;background:#112325;color:inherit}
+button:hover,button:focus-visible{border-color:var(--mint)}
+#next{background:var(--mint);color:#071717;font-weight:bold;padding:13px 24px;width:100%;font-size:17px}
+#step{color:var(--mint);font:600 14px monospace}
+h2{margin:10px 0 4px;font-size:26px}
+p{color:var(--dim);margin:8px 0 22px}
+footer{margin:4vh 0 20px;border-top:1px solid #2c393b;padding-top:18px}
+@media(max-width:800px){section{grid-template-columns:1fr;gap:20px}nav{padding:16px 0;font-size:14px}header{margin:20px 0}nav b span{display:none}.tools span{display:none}h2{font-size:22px}p{margin:6px 0 14px}}
+</style>
+<main>
+<nav><b>片场同频 <span> / SceneSync</span></b><a href="blocking.html">走位排练</a><a href="https://github.com/tyui99/SceneSync">GitHub ↗</a></nav>
+<header><small>03 场　/　书房内景　·　AI 布景模拟</small>
+<h1>上一条，她用左手拿杯子。</h1>
+换机位后，导演要把红杯放回画面里摊开的本子左边。</header>
+<section>
+<figure>
+<div class="frame" style="--pos:100%">
+<img src="film.jpg" alt="调整前，红杯在本子右侧的台灯旁">
+<div id="after" hidden><img src="film.jpg" alt="回图中，红杯移到了本子左侧"></div>
+<div id="divider" hidden><span>↔</span></div>
+<input type="range" min="0" max="100" value="50" aria-label="拖动对比调整前与回图，右移显示更多调整前画面" hidden>
+</div>
+<figcaption class="tools"><button id="before" disabled>调整前</button><span id="hint">等待现场回图</span><button id="latest" disabled>现场回图</button></figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><div id="step"></div><h2></h2><p id="copy"></p></div>
+<button id="next"></button>
+</aside>
+</section>
+<footer><span>交互示意 · 只在本页切换状态，未连接眼镜或云端。</span><a href="https://www.bilibili.com/video/BV12NCyzfEof/">看真机操作与 AI 原声 ↗</a></footer>
+<noscript>请启用 JavaScript 进行排练，或使用上方链接观看实录。</noscript>
+</main>
+<script>
+const $ = selector => document.querySelector(selector)
+const slider = $('input')
+const steps = [
+  ['导演台','派发复位任务','“道具，红杯放到本子左边，摆好拍一张给我。”','发送到眼镜'],
+  ['眼镜端','道具师收到指令','真机上，声网对话式 AI 可以把这句话念出来。签收让导演知道有人接手了。','签收任务'],
+  ['眼镜端','摆好再拍','把红杯移到本子左侧，手退出画面后拍照。照片会跟着这条任务回到导演台。','模拟拍照回传'],
+  ['导演台','图到了，位置对吗？','向右拖到尽头，看杯子原来在哪。助手能查到照片已收到，是否通过由你决定。','确认复位'],
+  ['导演台','道具已核对','红杯回到了本子左侧。接下来还要看正式机位，确认演员伸手时能接上上一条。','再排一次']
+]
+let index = 0
+function reveal(value) {
+  slider.value = value
+  $('.frame').style.setProperty('--pos', value + '%')
+  slider.setAttribute('aria-valuetext', '调整前画面占 ' + value + '%')
+}
+function render() {
+  const [role,title,description,action] = steps[index]
+  $('#step').textContent = '0' + (index+1) + ' / 05　' + role
+  $('h2').textContent = title
+  $('#copy').textContent = description
+  $('#next').textContent = action
+  $('#after').hidden = slider.hidden = $('#before').disabled = $('#latest').disabled = index < 3
+  $('#hint').textContent = index < 3 ? '等待现场回图' : '拖动画面或点两侧按钮'
+  reveal(index === 3 ? 10 : index === 4 ? 0 : 100)
+  $('#divider').hidden = index < 3
+}
+slider.oninput = () => reveal(slider.value)
+$('#before').onclick = () => reveal(100)
+$('#latest').onclick = () => reveal(0)
+$('#next').onclick = () => { index = (index+1) % steps.length; render() }
+render()
+</script>
+</html>
