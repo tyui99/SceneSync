@@ -39,8 +39,8 @@ footer{margin:4vh 0 20px;border-top:1px solid #2c393b;padding-top:18px}
 <main>
 <nav><b>片场同频 <span> / SceneSync</span></b><a href="blocking.html">走位排练</a><a href="https://github.com/tyui99/SceneSync">GitHub ↗</a></nav>
 <header><small>03 场　/　书房内景　·　AI 布景模拟</small>
-<h1>上一条，她用左手拿杯子。</h1>
-换机位后，导演要把红杯放回画面里摊开的本子左边。</header>
+<h1>“我没等你。”</h1>
+上一条，她用左手端起红杯，喝了一口才说这句话。现在换机位拍近景，杯子却挪到了右边。</header>
 <section>
 <figure>
 <div class="frame" style="--pos:100%">
@@ -56,7 +56,7 @@ footer{margin:4vh 0 20px;border-top:1px solid #2c393b;padding-top:18px}
 <button id="next"></button>
 </aside>
 </section>
-<footer><span>交互示意 · 只在本页切换状态，未连接眼镜或云端。</span><a href="https://www.bilibili.com/video/BV12NCyzfEof/">看真机操作与 AI 原声 ↗</a></footer>
+<footer><span>交互示意 · 只在本页切换状态，未连接眼镜或云端。</span><a href="https://www.bilibili.com/video/BV12NCyzfEof/">B 站 · 真机与 AI 原声 ↗</a><a href="https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14">小红书 · 开源手记 ↗</a></footer>
 <noscript>请启用 JavaScript 进行排练，或使用上方链接观看实录。</noscript>
 </main>
 <script>
@@ -67,7 +67,7 @@ const steps = [
   ['眼镜端','道具师收到指令','真机上，声网对话式 AI 可以把这句话念出来。签收让导演知道有人接手了。','签收任务'],
   ['眼镜端','摆好再拍','把红杯移到本子左侧，手退出画面后拍照。照片会跟着这条任务回到导演台。','模拟拍照回传'],
   ['导演台','图到了，位置对吗？','向右拖到尽头，看杯子原来在哪。助手能查到照片已收到，是否通过由你决定。','确认复位'],
-  ['导演台','道具已核对','红杯回到了本子左侧。接下来还要看正式机位，确认演员伸手时能接上上一条。','再排一次']
+  ['导演台','道具已核对','红杯回到左手边了。回到监视器前，看看她端杯、喝水、开口的节奏能不能接上上一条。','再排一次']
 ]
 let index = 0
 function reveal(value) {

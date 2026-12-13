@@ -1,40 +1,77 @@
 # 片场同频 · SceneSync
 
-**导演在监视器前看构图，戴眼镜的道具师让他看清手边。**
+**导演在网页上交代一句，现场戴着眼镜就能接单、共享视角、拍照回传。**
 
-换了机位，演员下一句要伸左手拿杯子。灯光组刚挪过桌子，杯子还在上一条的位置吗？
+[在线当一次导演](https://tyui99.github.io/SceneSync/)　·　[看 43 秒真机演示](https://www.bilibili.com/video/BV12NCyzfEof/)　·　[小红书图文](https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14)　·　[运行指南](docs/setup.md)　·　[English](README.en.md)
 
-导演在网页上发一句要求，声网对话式 AI 读给戴 Rokid 眼镜的人听。道具师边摆边共享第一视角，摆好拍照。导演忙完回来，拖开两张回图对比，亲自确认。
+## “我没等你。”
 
-**[在线试一次道具复位](https://tyui99.github.io/SceneSync/)**　·　[看 43 秒真机实测，含 AI 原声](https://www.bilibili.com/video/BV12NCyzfEof/)　·　[本地运行](docs/setup.md)　·　[English](README.en.md)
+想象一场夜戏。钥匙响了。她用左手端起红杯，喝了一口，才说出这四个字。
 
-[![导演派单、手动复位、眼镜拍照、导演确认，点击观看有声版](docs/demo.gif)](https://www.bilibili.com/video/BV12NCyzfEof/)
+导演喜欢这一条。她多等了半秒，观众就知道她在撒谎。
 
-*点击动图看有声版。视频用果冻模拟道具复位，片场背景为 AI 合成。想听眼镜里的回答，直接看视频 [第 27 秒](https://www.bilibili.com/video/BV12NCyzfEof/?t=27)，那是另一条桌面任务。*
+换机位拍近景。为了给摄影机让位置，桌子挪过，红杯也换了边。演员照刚才的节奏伸手，摸了个空。
 
-## 从哪儿开始
+> “道具，红杯放回摊开的本子左边。摆好拍一张给我。”
 
-| 你想做什么 | 需要什么 | 能看到什么 |
+**片场同频是一套开源的网页导演台和 Rokid 眼镜应用。** 导演发出这句话，就能转身接着跟演员讲戏。道具师从眼镜里听到声网 AI 转述，签收、摆好、拍照。等导演回到监视器前，照片就在刚才那条指令下面。
+
+[![从导演台发出指令，现场移动道具，眼镜拍照，导演核对](docs/demo.gif)](https://www.bilibili.com/video/BV12NCyzfEof/)
+
+*黑客松现场只有一台 Mac、一副眼镜。我拿手边的一颗果冻演了红杯这场戏。片场背景为 AI 合成，眼镜和导演台操作来自实录。*
+
+## 导演错过了直播里的那两秒
+
+我回看调试录像，发现自己一伸手，正好把导演最想看的位置挡住了。等手挪开，导演可能已经转头去跟人说话了。
+
+**正在摆的时候，看第一视角。摆好以后，看留在任务里的照片。** 导演可以拖动分界线，对照前后两次回图。道具师不用掏手机拍照、找群、再补一句“导演看一下”。
+
+站在桌边的人还想知道一件事。**“图发过去了，我能撤了吗？”**
+
+戴着眼镜问一句[“我现在任务情况如何？”](https://www.bilibili.com/video/BV12NCyzfEof/?t=27)，助手会把进度说给你听。照片送达后，任务会显示等待核对。只有导演看过、点了确认，现场才算交差。
+
+[试着把红杯放回原位 →](https://tyui99.github.io/SceneSync/)　浏览器里就能演一遍，使用模拟布景。
+
+## 再把时间倒回那声钥匙响
+
+这场戏还差一个镜头。摄影机从门外横移，导演想让观众先听见钥匙响，等她回头，才看见她的脸。
+
+第一条拍早了。导演说“晚一点”。演员问“我晚点回头？”摄影问“我晚点走，还是到门口慢一点？”
+
+[![两次过门的时机对比，点击拖动时间轴](docs/blocking.gif)](https://tyui99.github.io/SceneSync/blocking.html)
+
+[拖动时间轴，看看晚半拍有什么不同](https://tyui99.github.io/SceneSync/blocking.html) · [读导演手记](docs/field-notes.md)
+
+这是两条预设的走位示意。假如让摄影助理戴上眼镜，导演就能看到门框边那两条胶带，指清楚从哪条起步。至于观众在哪一帧看见她，得回到摄影机的画面里判断。
+
+## 三周后，剧组回来补拍
+
+接班的道具师翻到十几张书桌照。每一张都拍得很清楚。**哪一张是导演最后说“对，就这样”的？**
+
+我想让场记从导演确认过的照片里挑一张，连同场、镜、条和一句话，带到下一次开工。
+
+> **第三场 · 书房 · 近景**
+>
+> 红杯在摊开的本子左边。钥匙响，左手端杯，喝一口再说“我没等你”。
+
+同一张图，当晚帮导演确认摆好了，第二天帮场记交班，三周后让新来的道具师知道杯子为什么得放在左边。对一个人兼几份工的小剧组，这也是我最想省下来的功夫。
+
+目前任务和照片只保留在当次会话里。下一步想先做可导出的复位单，再试着让摄影、灯光、道具各自接单，导演在同一处看进度。
+
+## 看现场，也看怎么做出来的
+
+| | 小红书 | B 站 |
 | --- | --- | --- |
-| [当一次导演](https://tyui99.github.io/SceneSync/) | 手机或电脑浏览器 | 用 AI 布景练习回图对比，网页内模拟，免安装 |
-| [跟摄影讨论走位](https://tyui99.github.io/SceneSync/blocking.html) | 浏览器 | 同一条横移路线，晚半拍出发，门后的人何时露出来？ |
-| [在电脑上跑双端](docs/setup.md#本地排练) | Node.js 24、npm、Chrome | 网页导演台和虚拟眼镜共享本地任务状态，无需声网密钥 |
-| [接入真机](docs/setup.md#真机开发) | Mac、Rokid、AIUI Studio、声网及模型账号 | 实时语音、眼镜取景、拍照回传和任务核验 |
+| 真机 | [双手都在忙，怎么给导演回图？](https://www.xiaohongshu.com/explore/6b1e65a9000000000f029b97) | [从派单到确认，含眼镜里的 AI 原声](https://www.bilibili.com/video/BV12NCyzfEof/) |
+| 幕后 | [我开源了一个能接 AI 眼镜的导演台](https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14) | [导演说晚一点，到底谁晚一点？](https://www.bilibili.com/video/BV1e8CyzkEQe/) |
 
-## 已经能看直播，为什么还要拍照？
+## 自己跑一次
 
-调试时我遇到过一个问题，眼镜一拍照，导演那边的共享画面就断了。回看录像时，伸手挪道具的那一刻，手正好挡住了导演最想看清的地方。等手移开拍一张，导演就不用守着直播等那几秒。
+- **只有电脑**　[本地排练](docs/setup.md#本地排练)用两个浏览器标签页分别扮演导演和眼镜佩戴者，无需云端密钥。
+- **手边有 Rokid**　按[真机指南](docs/setup.md#真机开发)接入声网实时语音和对话式 AI，试试边共享第一视角边拍照。
 
-| 现场 | 眼镜端 | 导演台 |
-| --- | --- | --- |
-| 人在桌边，两手都占着 | 听 AI 转述，选中任务签收 | 知道有人接手，不用追问“收到没” |
-| 还在调整 | 开启第一视角，继续动手 | 看见现场，及时指位置 |
-| 导演正在讲戏 | 手移开后拍照回传 | 忙完从原任务里找图，拖动分界线核对 |
-| 想知道能不能撤 | 问“我现在任务情况如何？” | 助手能报告进度，最后一步由导演确认 |
-
-**一次实测，36 秒。** 11:26:51 派发 → 11:26:57 签收 → 11:27:11 回图 → 11:27:27 确认。这是一台电脑、一副眼镜完成一次桌面任务的记录。没有测过剧组节省的工时，也没有验证多人并发。
-
-## 声网、眼镜和导演台怎么配合
+<details>
+<summary>看系统架构与源码入口</summary>
 
 ```mermaid
 flowchart LR
@@ -54,23 +91,10 @@ flowchart LR
 - **画面**　[眼镜端](examples/agent/pages/call/)采集的预览通过[独立中继](examples/server/scenesync-video.js)送到[导演台](examples/server/scenesync-web/)。需要核对细节时看任务照片，最终构图仍看正式机位。
 - **权限**　局域网默认用上下文同步。通过公网回调健康检查后，[任务工具](examples/server/scenesync-assistant.js)才能实时查询或按明确指令签收。助手没有导演验收权。
 
-[看配置、故障处理和代码入口](docs/setup.md) · [查看任务状态实现](examples/server/scenesync.js) · [反馈现场问题](https://github.com/tyui99/SceneSync/issues/new/choose)
+[任务状态](examples/server/scenesync.js) · [配置与故障处理](docs/setup.md) · [来源与许可](docs/setup.md#来源和边界)
 
-## 两次排练
+</details>
 
-| 过道横移 | 书房复位 |
-| --- | --- |
-| [![预设轨迹下的横移时机](docs/blocking.gif)](https://tyui99.github.io/SceneSync/blocking.html) | [![红杯复位前后示意](docs/film.jpg)](https://tyui99.github.io/SceneSync/) |
-| 摄影应该晚出发，还是演员晚回头？走位和角度均为预设。 | 让红杯回到书左边。上下两张布景为 AI 生成。 |
+**你在片场最怕听到哪句“再来一条”？** [讲讲那次最难接上的戏](https://github.com/tyui99/SceneSync/issues/new?template=on-set.md)
 
-[读完整的导演手记](docs/field-notes.md) · [观看第一版走戏视频](https://www.bilibili.com/video/BV1e8CyzkEQe/)
-
-## 下一步，给补拍留一张能用的图
-
-三周后补拍，换了一位道具师。他最需要的也许只有导演确认过的那张照片和一句“左手拿杯”。
-
-当前任务和回图只留在会话内。计划先让场记主动挑选照片，带上场、镜、条和动作备注，导出复位单。之后再验证道具、灯光分组接单时，语音和照片能否各归各组。
-
-[告诉我一次最难交接的细节](https://github.com/tyui99/SceneSync/issues/new/choose) · [参与开发](CONTRIBUTING.md) · [数据与安全](SECURITY.md)
-
-基于 YodaOS Project 的 `@yodaos-pkg/agora-aiui-sdk` 示例开发，代码遵循 [MIT](LICENSE)。第三方 SDK 和云服务遵循各自条款。请勿公开真机包、凭据或未获授权的剧组素材。
+[参与开发](CONTRIBUTING.md) · [反馈故障](https://github.com/tyui99/SceneSync/issues/new?template=bug.md) · [安全](SECURITY.md) · [MIT](LICENSE)

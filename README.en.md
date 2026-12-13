@@ -2,13 +2,25 @@
 
 [中文](README.md) · [Try a prop reset](https://tyui99.github.io/SceneSync/) · [Watch the demo with sound](https://www.bilibili.com/video/BV12NCyzfEof/)
 
-The camera has moved for the reverse angle. Which side of the book was the cup on when the actor reached for it?
+“I wasn’t waiting for you.”
 
-With SceneSync, a director sends a cue from a browser. A prop assistant wearing Rokid glasses hears it read aloud, shares their view while moving the prop and sends a photo when their hand is out of frame. The director can come back to the task, compare photos and sign off.
+A key turns in the lock. She lifts a red cup with her left hand and takes a sip before she speaks. That half-second gives her away.
+
+Now the crew moves in for a close-up. Someone shifted the table to make room for the camera. She reaches out on the same beat and finds empty space.
+
+SceneSync pairs a director’s web console with Rokid glasses. The director sends a cue and goes back to working with the actor. The prop assistant hears the cue, shares a live view while resetting the cup, then sends a photo from the glasses. The director can compare the two photos and sign off when ready.
 
 [![A director sends a cue, the wearer moves a prop and the director reviews the result](docs/demo.gif)](https://www.bilibili.com/video/BV12NCyzfEof/)
 
 The video combines an AI-generated film set with footage of a real desk exercise. In that single run, 36 seconds elapsed from dispatch to confirmation with one Mac and one pair of glasses. Multi-crew operation and time savings on a working set remain unverified.
+
+[Watch the hands-free reset on Xiaohongshu](https://www.xiaohongshu.com/explore/6b1e65a9000000000f029b97) · [Project photo essay](https://www.xiaohongshu.com/explore/6b1e58ca0000000014022b14) · [Blocking study on Bilibili](https://www.bilibili.com/video/BV1e8CyzkEQe/)
+
+## What happens at the reshoot?
+
+Three weeks later, a new crew member finds a dozen nearly identical photos of that desk. Which one did the director approve?
+
+Today, photos stay in the current session. Next, I want the script supervisor to be able to export a selected photo with the scene, shot, take and a short note. “Left hand. Sip before the line.” That tells the next person why the cup belongs there.
 
 ## Try it without glasses
 
@@ -33,6 +45,6 @@ Open the printed address and select **完整排练**. Send a task from the conso
 - **Vision** — A [separate relay](examples/server/scenesync-video.js) carries the live preview. Photos belong to [tasks](examples/server/scenesync.js) within the current session.
 - **Control** — LAN mode supplies session context. Live [tool calls](examples/server/scenesync-assistant.js) require a verified public callback. The assistant can acknowledge a specific task on request. Only the director signs off.
 
-The [hardware guide](docs/setup.md) is in Chinese and covers macOS, Rokid AIUI Studio, local credentials and Wi-Fi changes. Never publish device packages or private footage. See [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+The [hardware guide](docs/setup.md) is in Chinese and covers macOS, Rokid AIUI Studio, local credentials and Wi-Fi changes.
 
-Derived from the YodaOS Project Agora AIUI SDK example. [MIT license](LICENSE). Third-party SDKs and services have their own terms.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Credits](docs/setup.md#来源和边界) · [MIT](LICENSE)
