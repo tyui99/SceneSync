@@ -1,6 +1,8 @@
 [![SceneSync · Rokid smart glasses and Agora voice for on-set collaboration](docs/readme/scenesync.svg)](https://tyui99.github.io/SceneSync/#film)
 
-**See the set through a crew member’s eyes while they keep both hands on the job.** A director marks a change in a live first-person view. The wearer hears the instruction through Rokid glasses, asks follow-up questions and sends a photo back to the same task.
+**A live call shows what’s happening. What happens after everyone hangs up?** SceneSync pairs a first-person view from smart glasses with a voice assistant that tracks each task. Ask what’s still open and it can tell a photo waiting for review from a job the lead has approved.
+
+On a film set or during event setup, the crew can keep both hands free, the lead can review the work remotely, and the next shift can see what still needs attention.
 
 [Try the walkthrough](https://tyui99.github.io/SceneSync/#film) · [Watch the 43-second device demo](https://www.bilibili.com/video/BV12NCyzfEof/) · [Local setup](#try-it-without-glasses) · [中文](README.md)
 
@@ -39,7 +41,7 @@ For low latency, voice travels over Agora RTC while a [separate video relay](exa
 
 The [console](examples/server/scenesync-web/app.js) exports a text record of tasks, instructions and receipt times. It excludes photos, transcripts and credentials. The script supervisor can turn a repeated correction into a checklist item. If an actor needs to reach for a mug while seated, try the reach and include the chair in the reference photo.
 
-The same workflow can be rehearsed at a [venue entrance](https://tyui99.github.io/SceneSync/#event) or a [retail display](https://tyui99.github.io/SceneSync/#retail). Role-based dispatch across crews and reusable shot templates with approved photos are future work. Production readiness still requires evidence for concurrent use, persistent recovery, access isolation and failover.
+The same workflow can be rehearsed at a [venue entrance](https://tyui99.github.io/SceneSync/#event) or a [retail display](https://tyui99.github.io/SceneSync/#retail). Production readiness still requires evidence for concurrent use, persistent recovery, access isolation and failover.
 
 ## What ran on hardware?
 
