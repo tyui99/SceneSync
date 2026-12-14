@@ -1,12 +1,12 @@
-# SceneSync · 片场同频
+[![SceneSync · Rokid smart glasses and Agora voice for on-set collaboration](docs/readme/scenesync.svg)](https://tyui99.github.io/SceneSync/#film)
 
 **See the set through a crew member’s eyes while they keep both hands on the job.** A director marks a change in a live first-person view. The wearer hears the instruction through Rokid glasses, asks follow-up questions and sends a photo back to the same task.
 
 [Try the walkthrough](https://tyui99.github.io/SceneSync/#film) · [Watch the 43-second device demo](https://www.bilibili.com/video/BV12NCyzfEof/) · [Local setup](#try-it-without-glasses) · [中文](README.md)
 
-[![Director console in simulation mode. The red mug is marked on the left. The task stages and voice controls are on the right.](docs/readme/director.png)](https://tyui99.github.io/SceneSync/#film)
+[![A simulated prop reset. The director marks the mug, the wearer asks the assistant what to photograph, and the director reviews and approves the change.](docs/readme/flow-en.webp)](https://tyui99.github.io/SceneSync/#film)
 
-*Director console with a simulated set. Click the image for a simplified walkthrough with Chinese controls. No hardware or API keys required.*
+*12-second loop · Simulated glasses display and director view with AI-generated scenery. [Try the steps yourself](https://tyui99.github.io/SceneSync/#film).*
 
 ## One reset, three perspectives
 
@@ -16,9 +16,16 @@
 
 **The script supervisor checks continuity.** The supervisor can compare the mug and chair with the previous setup. A director who was busy with an actor can review the photo later. The person in charge makes the final call.
 
+<details>
+<summary>Open the full director console · Dispatch and review</summary>
+
+[![Director console in simulation mode. The red mug is marked on the left. The task stages and voice controls are on the right.](docs/readme/director.png)](https://tyui99.github.io/SceneSync/#film)
+
 [![Review mode. A draggable divider compares two prop positions. The task awaits human sign-off.](docs/readme/review.png)](https://tyui99.github.io/SceneSync/#film)
 
 *The live feed lets the director catch a mistake as it happens. The photo lets someone else check the result later.*
+
+</details>
 
 ## Full-duplex voice with task context
 
@@ -69,4 +76,4 @@ The [hardware guide](docs/setup.md) is in Chinese and covers macOS, Rokid AIUI S
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Credits](docs/setup.md#来源和边界) · [MIT](LICENSE)
 
-*Images from the SceneSync v15 web console in demo mode with AI-generated scenery. The two console screenshots are provided under the repository’s [MIT license](LICENSE).*
+*Artwork uses the project’s [glasses illustration](examples/server/scenesync-web/scenes/visor.svg), AI-generated rehearsal scene and v15 web console screenshots. The animated display illustrates the workflow. [MIT](LICENSE).*

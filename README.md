@@ -1,12 +1,12 @@
-# SceneSync 片场同频
+[![SceneSync 片场同频 · Rokid 眼镜与声网语音协作，导演台模拟画面](docs/readme/scenesync.svg)](https://tyui99.github.io/SceneSync/#film)
 
-**导演看见场务眼前的画面，场务腾出双手干活。** 戴上 Rokid 眼镜，现场人员可以一边共享第一视角，一边听指令、追问细节。导演在网页上标出要改的位置，稍后从同一条任务里核对回图。
+**片场同频**让导演看到场务眼前的画面，也让场务腾出双手干活。 戴上 Rokid 眼镜，现场人员可以一边共享第一视角，一边听指令、追问细节。导演在网页上标出要改的位置，稍后从同一条任务里核对回图。
 
 [在线排练](https://tyui99.github.io/SceneSync/#film) · [43 秒真机实录](https://www.bilibili.com/video/BV12NCyzfEof/) · [本地运行](docs/setup.md) · [English](README.en.md)
 
-[![导演台模拟演示。左侧标出红杯的位置，右侧显示下发、签收、回传、核验和开拍五个阶段，以及语音与 AI 控制。](docs/readme/director.png)](https://tyui99.github.io/SceneSync/#film)
+[![导演框选红杯，眼镜端签收并向 AI 追问拍摄要求，随后回图，导演对照前后照片并确认。](docs/readme/flow-zh.webp)](https://tyui99.github.io/SceneSync/#film)
 
-*网页导演台 · 模拟布景。点图可体验简化流程，无需眼镜或密钥。*
+*12 秒循环演示 · 左侧是导演视角，右侧是眼镜提示。画面为 AI 布景与流程模拟。[亲手试一次](https://tyui99.github.io/SceneSync/#film)*
 
 ## 换机位时，导演、场务和场记怎么配合？
 
@@ -16,9 +16,16 @@
 
 **场记核对，导演确认。** 现场把照片发回原任务。场记可以对照上一条检查杯子和椅背的位置。导演即使刚才在给演员讲戏，也能回来核对，不必让现场再摆一次给他看。最终确认由负责人操作。
 
+<details>
+<summary>展开查看导演台完整界面 · 派单与前后对照</summary>
+
+[![导演台模拟演示。左侧标出红杯的位置，右侧显示下发、签收、回传、核验和开拍五个阶段，以及语音与 AI 控制。](docs/readme/director.png)](https://tyui99.github.io/SceneSync/#film)
+
 [![导演台核验视图。拖动竖线比较前后两张照片，右侧任务停在核验阶段，等待负责人确认。](docs/readme/review.png)](https://tyui99.github.io/SceneSync/#film)
 
 *核验时拖动分界线对照两张照片。实时画面用来及时纠偏，回图留给稍后验收的人。*
+
+</details>
 
 ## 全双工语音与任务记忆
 
@@ -164,4 +171,4 @@ flowchart LR
 [参与开发](CONTRIBUTING.md) · [反馈故障](https://github.com/tyui99/SceneSync/issues/new?template=bug.md) · [安全](SECURITY.md) · [MIT](LICENSE)
 
 
-*配图来源：SceneSync v15 网页工作台演示截图，布景由 AI 生成。两张新增截图随本仓库按 [MIT](LICENSE) 许可提供。*
+*配图取自本项目的[眼镜插画](examples/server/scenesync-web/scenes/visor.svg)、AI 排练布景和 v15 导演台演示截图。动图为流程示意。素材随仓库按 [MIT](LICENSE) 许可提供。*
